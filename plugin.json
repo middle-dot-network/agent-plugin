@@ -1,0 +1,21 @@
+{
+  "name": "middle-network",
+  "displayName": "middle.network",
+  "version": "1.0.0",
+  "description": "46 passive, read-only DNS, email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL), WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, and network decoder tools via https://mcp.middle.network/ plus 4 diagnostic skills.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Middle Enterprises Pty Ltd",
+    "url": "https://middle.network/"
+  },
+  "homepage": "https://middle.network/developers/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/middle-dot-network/agent-plugin"
+  },
+  "suggestedPrompts": [
+    "Diagnose email deliverability (SPF, DKIM, DMARC, MTA-STS, MX, blacklists) for example.com and give me copy-paste DNS fixes",
+    "Audit DNS records, DNSSEC, and zone readiness for example.com before migrating nameservers",
+    "Run domain due diligence on example.com: WHOIS/RDAP age, Certificate Transparency logs, subdomains, and BGP/ASN"
+  ]
+}

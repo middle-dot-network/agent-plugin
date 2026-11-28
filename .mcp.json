@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "middle-network": {
+      "type": "http",
+      "url": "https://mcp.middle.network/",
+      "headers": {
+        "Authorization": "Bearer ${MIDDLE_NETWORK_API_KEY}"
+      }
+    }
+  }
+}

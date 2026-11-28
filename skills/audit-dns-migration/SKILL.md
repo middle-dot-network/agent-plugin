@@ -1,0 +1,42 @@
+---
+name: audit-dns-migration
+description: >-
+  Audit a domain's live DNS records, nameserver health, DNSSEC chain of trust,
+  proposed new nameservers, BIND zone files, and global propagation before or
+  after switching DNS providers. Use when planning a nameserver cutover, checking
+  for stale caches, or linting a zone file.
+---
+
+# Audit DNS Migration
+
+Verify DNS integrity before and after migrating authoritative nameservers using the passive, read-only `middle-network` MCP server (`https://mcp.middle.network/`).
+
+## Inputs to Confirm
+
+- **Domain** (required), for example `example.com`.
+- **Proposed new nameservers** (optional for pre-cutover), for example `ns1.newhost.com,ns2.newhost.com`.
+- **BIND zone file text** (optional) if the user wants to lint and format an exported zone before import.
+
+## Pre-Migration Workflow
+
+1. **Snapshot live records:** Run `dns_lookup` (`{ "domain": "<domain>" }`) to capture all current `A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, and `CAA` records.
+2. **Audit current nameservers:** Run `dns_health` (`{ "domain": "<domain>" }`) to detect lame delegations, mismatched SOA serials, or glue issues.
+3. **Check DNSSEC cutover risk:** Run `dnssec` (`{ "domain": "<domain>" }`).
+   - **Critical safety check:** If DNSSEC is currently enabled (`DS` records present at the parent registry), warn the user explicitly! Changing nameservers without either coordinating DNSSEC keys/DS records or disabling DNSSEC first (and waiting for DS TTL expiry) will cause a total DNS outage.
+4. **Compare against new nameservers (if supplied):** Run `zone_precheck` (`{ "domain": "<domain>", "ns": "<proposed_ns_list>" }`) to diff every record between current live DNS and the proposed new nameservers.
+5. **Lint exported zone file (if supplied):** Run `zone_format` to check syntax, SOA timers, and record formatting.
+
+## Post-Migration Verification Workflow
+
+When the user says they have updated nameservers or changed a record:
+
+1. Call `list_probes` (0 units) to discover available regional probe IDs if the user cares about specific geographies.
+2. Run `dns_propagation` (`{ "domain": "<domain>", "type": "<NS|A|MX|TXT>" }`) to see which worldwide resolvers have picked up the change.
+3. Run `dns_auth_vs_cache` (`{ "domain": "<domain>", "type": "<record_type>" }`) to confirm whether mismatches are simply stale recursive TTLs versus authoritative drift.
+
+## Output Format
+
+1. **Go / No-Go Verdict:** Clear `SAFE TO CUT OVER`, `CAUTION`, or `BLOCKED` recommendation.
+2. **DNSSEC Risk Callout:** Explicit status of `DS`/`DNSKEY` records and exact sequencing required.
+3. **Record Diff & Missing Entries:** Highlight any `A`, `AAAA`, `MX`, `TXT` (especially SPF/DKIM/DMARC/domain verification), or `CAA` records missing on the new nameservers.
+4. **Cutover Checklist:** Short, ordered steps (lower TTLs, fix missing records, handle DNSSEC, switch registrar NS, verify with `dns_propagation`).

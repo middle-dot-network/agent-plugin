@@ -1,0 +1,40 @@
+{
+  "name": "middle-network",
+  "owner": {
+    "name": "Middle Enterprises Pty Ltd",
+    "email": "support@middle.network"
+  },
+  "metadata": {
+    "description": "Official middle.network plugin for DNS, email deliverability (SPF/DKIM/DMARC/MTA-STS/BIMI/DNSBL), WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoding.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "middle-network",
+      "source": "./",
+      "description": "46 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/BIMI/DNSBL), WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL, and network decoder tools via https://mcp.middle.network/ plus 4 runbook skills.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Middle Enterprises Pty Ltd",
+        "email": "support@middle.network"
+      },
+      "homepage": "https://middle.network/developers/mcp/",
+      "repository": "https://github.com/middle-dot-network/agent-plugin",
+      "license": "MIT",
+      "category": "networking",
+      "tags": [
+        "dns",
+        "email-deliverability",
+        "spf",
+        "dkim",
+        "dmarc",
+        "mta-sts",
+        "whois",
+        "rdap",
+        "asn",
+        "bgp",
+        "security"
+      ]
+    }
+  ]
+}

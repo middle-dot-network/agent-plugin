@@ -1,0 +1,23 @@
+{
+  "name": "middle-network",
+  "version": "1.0.0",
+  "description": "46 passive, read-only DNS, email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL), WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, and network decoder tools via https://mcp.middle.network/.",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "middle.network API Key",
+      "description": "Bearer API key (starts with mn_live_). Create a free key at https://middle.network/account/api-keys/.",
+      "envVar": "MIDDLE_NETWORK_API_KEY",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "middle-network": {
+      "httpUrl": "https://mcp.middle.network/",
+      "headers": {
+        "Authorization": "Bearer ${MIDDLE_NETWORK_API_KEY}"
+      },
+      "description": "Hosted middle.network MCP server (46 passive DNS, email auth, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL, and decoder tools)"
+    }
+  }
+}

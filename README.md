@@ -1,0 +1,97 @@
+# middle.network Agent Plugin & Skills
+
+Official multi-platform agent plugin and portable **Agent Skills** (`agentskills.io`) bundle for **[middle.network](https://middle.network/)** - connecting **Claude Code**, **Google Antigravity**, **Gemini CLI**, **Cursor**, **Codex**, and any MCP-compatible coding agent to **46 passive, read-only DNS, email authentication, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, and network decoder tools** over Streamable HTTP (`https://mcp.middle.network/`).
+
+- **Remote MCP Endpoint:** `https://mcp.middle.network/` (zero local runtime or Docker needed)
+- **Free API Key:** [middle.network/account/api-keys/](https://middle.network/account/api-keys/) (`mn_live_...`)
+- **MCP Documentation:** [middle.network/developers/mcp/](https://middle.network/developers/mcp/)
+- **MCP Registry Repo:** [middle-dot-network/mcp](https://github.com/middle-dot-network/mcp)
+
+## What Is Included
+
+### 1. Remote MCP Server (`https://mcp.middle.network/`)
+Pre-configured for every platform (`.mcp.json`, `mcp_config.json`, `gemini-extension.json`) with all 46 passive, read-only tools (`readOnlyHint: true`, `destructiveHint: false`):
+- **DNS & Propagation:** `dns_lookup`, `dns_record`, `dns_propagation`, `reverse_dns`, `dnssec`, `dns_health`, `dns_auth_vs_cache`, `dns_speed`, `subdomains`, `zone_precheck`, `zone_format`
+- **Email Auth & Deliverability:** `mx`, `spf`, `dkim`, `dmarc`, `bimi`, `mta_sts`, `tls_rpt`, `blacklist` (DNSBL/RBL), `email_headers`, `bulk_sender`, `email_score`, `email_generators`, `dmarc_reports` (`.xml`/`.gz`/`.zip`)
+- **SSL/TLS & Fingerprints:** `ct_logs`, `cert_decoder` (X.509/PEM/CSR), `ja4` (JA4/JA4+), `user_agent`
+- **BGP/ASN, WHOIS/RDAP & GeoIP:** `asn` (BGP/RPKI/IXP), `whois`, `whois_ip`, `domain_age`, `domain_available`, `geoip`, `reverse_ip`, `bulk_ip`, `my_ip`
+- **Calculators & Decoders:** `subnet` (CIDR), `ip_convert`, `punycode` (IDN), `mac_vendor` (IEEE OUI), `mac_ipv6` (EUI-64), `encoders` (Base64/URL/Hex/JWT), `time_convert`
+- **Meta Tools (0 units):** `list_probes`, `verify_api_key`
+
+### 2. Four Portable Agent Skills (`skills/*/SKILL.md`)
+
+| Skill | Purpose | Key Tools Used |
+| :--- | :--- | :--- |
+| [`diagnose-email-deliverability`](./skills/diagnose-email-deliverability/SKILL.md) | Audit why mail lands in spam or fails auth, and generate prioritized copy-paste DNS fixes | `email_score`, `spf`, `dkim`, `dmarc`, `mx`, `mta_sts`, `tls_rpt`, `bimi`, `blacklist`, `bulk_sender`, `email_generators` |
+| [`audit-dns-migration`](./skills/audit-dns-migration/SKILL.md) | Pre-cutover DNS, DNSSEC safety check, new nameserver diff, BIND zone lint, and global propagation check | `dns_lookup`, `dns_health`, `dnssec`, `zone_precheck`, `zone_format`, `dns_propagation`, `dns_auth_vs_cache` |
+| [`dmarc-report-triage`](./skills/dmarc-report-triage/SKILL.md) | Parse DMARC RUA `.xml`/`.gz`/`.zip` reports and enrich failing IPs with ASN, rDNS, WHOIS, and DNSBL checks | `dmarc_reports`, `dmarc`, `spf`, `dkim`, `bulk_ip`, `asn`, `reverse_dns`, `whois_ip`, `blacklist` |
+| [`domain-due-diligence`](./skills/domain-due-diligence/SKILL.md) | Passive vendor/domain vetting, look-alike/phishing checks, and IP/User-Agent/JA4/PEM log triage | `whois`, `domain_age`, `punycode`, `ct_logs`, `subdomains`, `asn`, `whois_ip`, `geoip`, `blacklist`, `ja4`, `cert_decoder` |
+
+## Installation
+
+First, create a free API key at [middle.network/account/api-keys/](https://middle.network/account/api-keys/) (`mn_live_...`) and export it in your shell:
+
+```bash
+export MIDDLE_NETWORK_API_KEY="mn_live_your_key_here"
+```
+
+### Claude Code
+
+Add the marketplace and install the plugin directly from GitHub:
+
+```text
+/plugin marketplace add middle-dot-network/agent-plugin
+/plugin install middle-network@middle-network
+```
+
+### Gemini CLI
+
+Gemini CLI will prompt for your `MIDDLE_NETWORK_API_KEY` and store it securely in your system keychain:
+
+```bash
+gemini extensions install https://github.com/middle-dot-network/agent-plugin
+```
+
+### Google Antigravity
+
+Clone or copy this repository into `~/.gemini/config/plugins/middle-network/` (or your workspace `.agents/plugins/middle-network/`), with `MIDDLE_NETWORK_API_KEY` set in your environment.
+
+### Portable Agent Skills Only (`npx skills` for Codex, Cursor, Copilot, Claude Code, Antigravity)
+
+Install just the 4 `SKILL.md` runbooks into any `agentskills.io`-compatible agent:
+
+```bash
+npx skills add middle-dot-network/agent-plugin
+```
+
+## Repository Layout
+
+```text
+.
+├── .claude-plugin/
+│   ├── marketplace.json       # Claude Code plugin marketplace manifest
+│   └── plugin.json            # Claude Code plugin manifest
+├── .mcp.json                  # Claude Code remote HTTP MCP config
+├── plugin.json                # Google Antigravity plugin manifest
+├── mcp_config.json            # Google Antigravity remote HTTP MCP config
+├── gemini-extension.json      # Gemini CLI extension manifest (with keychain API key prompt)
+├── GEMINI.md                  # Gemini CLI session context
+├── rules/
+│   └── AGENTS.md              # Antigravity always-on plugin guidelines
+├── assets/
+│   └── logo.svg               # 1:1 square logo asset
+└── skills/
+    ├── diagnose-email-deliverability/SKILL.md
+    ├── audit-dns-migration/SKILL.md
+    ├── dmarc-report-triage/SKILL.md
+    └── domain-due-diligence/SKILL.md
+```
+
+## Privacy & Terms
+
+- **Privacy Policy:** [middle.network/privacy/](https://middle.network/privacy/)
+- **Terms of Service:** [middle.network/terms/](https://middle.network/terms/)
+
+## License
+
+MIT - Copyright (c) 2026 Middle Enterprises Pty Ltd (ABN 88 633 909 412, Australia). See [LICENSE.md](./LICENSE.md).

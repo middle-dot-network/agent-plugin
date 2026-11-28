@@ -1,0 +1,71 @@
+name: Validate Plugin Manifests and Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate JSON manifests, skills, and copy rules
+        run: |
+          node --input-type=module <<'EOF'
+          import { readFileSync, existsSync, readdirSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+
+          const jsonFiles = [
+            'plugin.json',
+            'mcp_config.json',
+            '.mcp.json',
+            '.claude-plugin/plugin.json',
+            '.claude-plugin/marketplace.json',
+            'gemini-extension.json',
+          ];
+          for (const f of jsonFiles) {
+            const raw = readFileSync(f, 'utf8');
+            assert.ok(!raw.includes('\u2014'), `${f} contains an em-dash`);
+            JSON.parse(raw);
+          }
+
+          const agy = JSON.parse(readFileSync('plugin.json', 'utf8'));
+          const allowedAgyKeys = new Set([
+            'name', 'displayName', 'version', 'description', 'logo',
+            'author', 'homepage', 'repository', 'suggestedPrompts', 'disabled',
+          ]);
+          for (const k of Object.keys(agy)) {
+            assert.ok(allowedAgyKeys.has(k), `Unknown plugin.json key: ${k}`);
+          }
+          assert.ok(existsSync(agy.logo), `Missing logo asset: ${agy.logo}`);
+          assert.equal(agy.suggestedPrompts.length, 3);
+
+          const mcp = JSON.parse(readFileSync('.mcp.json', 'utf8'));
+          assert.equal(mcp.mcpServers['middle-network'].type, 'http');
+          assert.equal(mcp.mcpServers['middle-network'].url, 'https://mcp.middle.network/');
+
+          const agyMcp = JSON.parse(readFileSync('mcp_config.json', 'utf8'));
+          assert.equal(agyMcp.mcpServers['middle-network'].url, 'https://mcp.middle.network/');
+
+          const gem = JSON.parse(readFileSync('gemini-extension.json', 'utf8'));
+          assert.equal(gem.mcpServers['middle-network'].httpUrl, 'https://mcp.middle.network/');
+          assert.ok(existsSync(gem.contextFileName), `Missing context file: ${gem.contextFileName}`);
+
+          const skills = readdirSync('skills');
+          assert.equal(skills.length, 4);
+          for (const s of skills) {
+            const p = `skills/${s}/SKILL.md`;
+            const md = readFileSync(p, 'utf8');
+            assert.ok(!md.includes('\u2014'), `${p} contains an em-dash`);
+            assert.match(md, new RegExp(`^---\\r?\\nname: ${s}\\r?\\ndescription:`, 'm'));
+          }
+
+          for (const f of ['README.md', 'GEMINI.md', 'rules/AGENTS.md']) {
+            assert.ok(!readFileSync(f, 'utf8').includes('\u2014'), `${f} contains an em-dash`);
+          }
+          console.log('All plugin manifest and skill checks passed.');
+          EOF
