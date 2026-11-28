@@ -4,7 +4,15 @@
       "url": "https://mcp.middle.network/",
       "headers": {
         "Authorization": "Bearer ${MIDDLE_NETWORK_API_KEY}"
-      }
+      },
+      "variables": [
+        {
+          "name": "MIDDLE_NETWORK_API_KEY",
+          "title": "middle.network API Key",
+          "description": "Free Bearer API key (starts with mn_live_) for 46 passive DNS, email authentication, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL, and network decoder tools.",
+          "link": "https://middle.network/account/api-keys/"
+        }
+      ]
     }
   }
 }

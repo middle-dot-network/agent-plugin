@@ -38,14 +38,19 @@ jobs:
 
           const agy = JSON.parse(readFileSync('plugin.json', 'utf8'));
           const allowedAgyKeys = new Set([
-            'name', 'displayName', 'version', 'description', 'logo',
-            'author', 'homepage', 'repository', 'suggestedPrompts', 'disabled',
+            '$schema', 'name', 'displayName', 'version', 'description', 'logo',
+            'author', 'homepage', 'repository', 'license', 'keywords',
+            'skills', 'suggestedPrompts', 'disabled', 'extensions',
           ]);
           for (const k of Object.keys(agy)) {
             assert.ok(allowedAgyKeys.has(k), `Unknown plugin.json key: ${k}`);
           }
+          assert.equal(typeof agy.repository, 'string');
           assert.ok(existsSync(agy.logo), `Missing logo asset: ${agy.logo}`);
           assert.equal(agy.suggestedPrompts.length, 3);
+          const agyMcp = JSON.parse(readFileSync('mcp_config.json', 'utf8'));
+          assert.equal(agyMcp.mcpServers['middle-network'].url, 'https://mcp.middle.network/');
+          assert.equal(agyMcp.mcpServers['middle-network'].variables?.[0]?.name, 'MIDDLE_NETWORK_API_KEY');
 
           // Claude Code Directory subfolder strictness checks
           const ccPlugin = JSON.parse(readFileSync('plugins/claude-code/.claude-plugin/plugin.json', 'utf8'));
