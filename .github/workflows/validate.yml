@@ -25,6 +25,7 @@ jobs:
             '.mcp.json',
             '.claude-plugin/plugin.json',
             '.claude-plugin/marketplace.json',
+            '.cursor-plugin/plugin.json',
             'gemini-extension.json',
           ];
           for (const f of jsonFiles) {
