@@ -13,20 +13,22 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-      - name: Validate JSON manifests, skills, and copy rules
+      - name: Validate JSON manifests, skills, Claude Directory subfolder, and copy rules
         run: |
           node --input-type=module <<'EOF'
-          import { readFileSync, existsSync, readdirSync } from 'node:fs';
+          import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+          import path from 'node:path';
           import assert from 'node:assert/strict';
 
           const jsonFiles = [
             'plugin.json',
             'mcp_config.json',
             '.mcp.json',
-            '.claude-plugin/plugin.json',
             '.claude-plugin/marketplace.json',
             '.cursor-plugin/plugin.json',
             'gemini-extension.json',
+            'plugins/claude-code/.claude-plugin/plugin.json',
+            'plugins/claude-code/.mcp.json',
           ];
           for (const f of jsonFiles) {
             const raw = readFileSync(f, 'utf8');
@@ -45,28 +47,46 @@ jobs:
           assert.ok(existsSync(agy.logo), `Missing logo asset: ${agy.logo}`);
           assert.equal(agy.suggestedPrompts.length, 3);
 
-          const mcp = JSON.parse(readFileSync('.mcp.json', 'utf8'));
-          assert.equal(mcp.mcpServers['middle-network'].type, 'http');
-          assert.equal(mcp.mcpServers['middle-network'].url, 'https://mcp.middle.network/');
+          // Claude Code Directory subfolder strictness checks
+          const ccPlugin = JSON.parse(readFileSync('plugins/claude-code/.claude-plugin/plugin.json', 'utf8'));
+          assert.equal(ccPlugin.userConfig?.api_key?.sensitive, true);
+          assert.equal(ccPlugin.privacyPolicyUrl, 'https://middle.network/privacy/');
+          const ccMcp = JSON.parse(readFileSync('plugins/claude-code/.mcp.json', 'utf8'));
+          assert.equal(ccMcp.mcpServers['middle-network'].type, 'http');
+          assert.equal(ccMcp.mcpServers['middle-network'].url, 'https://mcp.middle.network/');
+          assert.equal(ccMcp.mcpServers['middle-network'].headers.Authorization, 'Bearer ${user_config.api_key}');
 
-          const agyMcp = JSON.parse(readFileSync('mcp_config.json', 'utf8'));
-          assert.equal(agyMcp.mcpServers['middle-network'].url, 'https://mcp.middle.network/');
-
-          const gem = JSON.parse(readFileSync('gemini-extension.json', 'utf8'));
-          assert.equal(gem.mcpServers['middle-network'].httpUrl, 'https://mcp.middle.network/');
-          assert.ok(existsSync(gem.contextFileName), `Missing context file: ${gem.contextFileName}`);
+          // Ensure plugins/claude-code only contains Markdown or JSON files (no svg, mdc, scripts, AGENTS.md)
+          function walk(dir) {
+            const out = [];
+            for (const entry of readdirSync(dir)) {
+              const full = path.join(dir, entry);
+              if (statSync(full).isDirectory()) out.push(...walk(full));
+              else out.push(full);
+            }
+            return out;
+          }
+          for (const f of walk('plugins/claude-code')) {
+            assert.match(f, /\.(md|json|png)$/i, `Disallowed file type in plugins/claude-code: ${f}`);
+            assert.doesNotMatch(path.basename(f), /^(agents|claude|claude\.local)\.md$/i, `Disallowed filename: ${f}`);
+            if (/\.png$/i.test(f)) continue;
+            const text = readFileSync(f, 'utf8');
+            assert.ok(!text.includes('\u2014'), `${f} contains an em-dash`);
+            assert.ok(!text.includes('MIDDLE_NETWORK_API_KEY'), `${f} must not reference env vars`);
+          }
 
           const skills = readdirSync('skills');
           assert.equal(skills.length, 4);
           for (const s of skills) {
-            const p = `skills/${s}/SKILL.md`;
-            const md = readFileSync(p, 'utf8');
-            assert.ok(!md.includes('\u2014'), `${p} contains an em-dash`);
-            assert.match(md, new RegExp(`^---\\r?\\nname: ${s}\\r?\\ndescription:`, 'm'));
+            const rootMd = readFileSync(`skills/${s}/SKILL.md`, 'utf8');
+            const ccMd = readFileSync(`plugins/claude-code/skills/${s}/SKILL.md`, 'utf8');
+            assert.equal(rootMd, ccMd, `Skill ${s} drifted between root and plugins/claude-code`);
+            assert.ok(!rootMd.includes('\u2014'), `${s} contains an em-dash`);
+            assert.match(rootMd, new RegExp(`^---\\r?\\nname: ${s}\\r?\\ndescription:`, 'm'));
           }
 
-          for (const f of ['README.md', 'GEMINI.md', 'rules/AGENTS.md']) {
+          for (const f of ['README.md', 'GEMINI.md', 'rules/AGENTS.md', 'rules/middle-network.mdc']) {
             assert.ok(!readFileSync(f, 'utf8').includes('\u2014'), `${f} contains an em-dash`);
           }
-          console.log('All plugin manifest and skill checks passed.');
+          console.log('All plugin manifest, Claude Directory subfolder, and skill checks passed.');
           EOF

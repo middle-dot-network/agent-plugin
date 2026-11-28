@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "middle-network",
-      "source": "./",
+      "source": "./plugins/claude-code",
       "description": "46 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/BIMI/DNSBL), WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL, and network decoder tools via https://mcp.middle.network/ plus 4 runbook skills.",
       "version": "1.0.0",
       "author": {

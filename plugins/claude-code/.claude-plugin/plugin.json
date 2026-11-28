@@ -32,5 +32,13 @@
     "ja4",
     "email-deliverability",
     "network-tools"
-  ]
+  ],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "middle.network API Key",
+      "description": "Your middle.network Bearer API key (starts with mn_live_). Create a free key at https://middle.network/account/api-keys/.",
+      "sensitive": true
+    }
+  }
 }
