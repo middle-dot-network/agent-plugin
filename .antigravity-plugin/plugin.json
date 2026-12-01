@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "middle-network",
   "displayName": "middle.network",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "48 passive, read-only DNS, email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL, DMARC/TLS-RPT reports), WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL/TLS, robots.txt, and network decoder tools plus 7 diagnostic skills.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

@@ -109,8 +109,18 @@ jobs:
           // Claude Code Directory subfolder strictness checks
           const ccPlugin = JSON.parse(readFileSync('plugins/claude-code/.claude-plugin/plugin.json', 'utf8'));
           assert.equal(ccPlugin.version, portable.version, 'Claude Code version drifted from root plugin.json');
+          assert.equal(ccPlugin.displayName, 'middle.network', 'Claude Code displayName should be middle.network');
+          assert.ok(ccPlugin.icon?.startsWith('./'), 'Claude Code icon must start with ./');
+          const ccIconPath = path.join('plugins/claude-code', ccPlugin.icon.slice(2));
+          assert.ok(existsSync(ccIconPath), `Missing Claude Code icon asset: ${ccIconPath}`);
+          const ccIconPng = readFileSync(ccIconPath);
+          assert.equal(ccIconPng.readUInt32BE(16), ccIconPng.readUInt32BE(20), `${ccIconPath} must be square`);
+          assert.deepEqual(readdirSync('plugins/claude-code/.claude-plugin'), ['plugin.json'], 'Only plugin.json should live inside .claude-plugin/');
           assert.equal(ccPlugin.userConfig?.api_key?.sensitive, true);
+          assert.equal(ccPlugin.documentationUrl, 'https://middle.network/developers/mcp/');
+          assert.equal(ccPlugin.supportUrl, 'https://middle.network/developers/mcp/');
           assert.equal(ccPlugin.privacyPolicyUrl, 'https://middle.network/privacy/');
+          assert.equal(ccPlugin.termsOfServiceUrl, 'https://middle.network/terms/');
           const ccMcp = JSON.parse(readFileSync('plugins/claude-code/.mcp.json', 'utf8'));
           assert.equal(ccMcp.mcpServers['middle-network'].type, 'http');
           assert.equal(ccMcp.mcpServers['middle-network'].url, 'https://mcp.middle.network/');
@@ -124,6 +134,7 @@ jobs:
           const ccMarketplace = JSON.parse(readFileSync('.claude-plugin/marketplace.json', 'utf8'));
           assert.equal(ccMarketplace.metadata.version, portable.version, 'Claude marketplace version drifted');
           assert.equal(ccMarketplace.plugins[0].version, portable.version, 'Claude marketplace plugin version drifted');
+          assert.equal(ccMarketplace.plugins[0].displayName, 'middle.network', 'Claude marketplace displayName should be middle.network');
 
           // Ensure plugins/claude-code only contains Markdown, JSON, or PNG files (no svg, mdc, scripts, AGENTS.md)
           function walk(dir) {
