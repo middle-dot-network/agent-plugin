@@ -117,7 +117,7 @@
         "commerce_description": "This plugin provides passive, read-only network diagnostics and does not sell products or process payments inside ChatGPT or Codex."
       },
       "publication": {
-        "release_notes": "v1.1.0 release for ChatGPT and Codex bundling 48 passive, read-only DNS, email authentication (including DMARC RUA and SMTP TLS-RPT report analysis), WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, robots.txt builder/tester, and network decoder MCP tools over OAuth 2.1 alongside 7 diagnostic skills."
+        "release_notes": "v1.1.1 release for ChatGPT and Codex bundling 48 passive, read-only DNS, email authentication (including DMARC RUA and SMTP TLS-RPT report analysis), WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, robots.txt builder/tester, and network decoder MCP tools over OAuth 2.1 alongside 7 diagnostic skills."
       }
     }
   }
