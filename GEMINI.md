@@ -1,15 +1,18 @@
 # middle.network Extension Context
 
-You have access to the hosted **middle.network** MCP server (`https://mcp.middle.network/`) with 46 passive, read-only tools for DNS, email deliverability (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL blacklists, DMARC RUA `.xml`/`.gz`/`.zip` reports), WHOIS/RDAP, BGP/ASN/RPKI, GeoIP, Certificate Transparency, X.509/PEM/CSR decoding, JA4/JA4+ fingerprints, User-Agent/bot lookup, and network calculators.
+You have access to the hosted **middle.network** MCP server (`https://mcp.middle.network/`) with 48 passive, read-only tools for DNS (including RFC 8914 Extended DNS Errors and BIND/Azure zone linting), email deliverability (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL blacklists, DMARC RUA `.xml`/`.gz`/`.zip` reports, and SMTP TLS-RPT `.json`/`.gz`/`.zip` reports), WHOIS/RDAP, BGP/ASN/RPKI, GeoIP, Certificate Transparency, X.509/PEM/CSR decoding, JA4/JA4+ fingerprints, User-Agent/bot lookup, offline `robots.txt` building/testing, and network calculators.
 
 ## Bundled Skills
 
 Activate the matching skill in `skills/` whenever a user asks for a multi-step investigation:
 
 - `diagnose-email-deliverability` - Full SPF, DKIM, DMARC, MX, BIMI, MTA-STS, TLS-RPT, blacklist, and bulk-sender audit with copy-paste DNS fixes.
-- `audit-dns-migration` - Pre-cutover DNS, nameserver health, DNSSEC risk check, zone pre-check, BIND formatting, and global propagation verification.
-- `dmarc-report-triage` - Parse DMARC RUA reports and enrich failing source IPs with ASN, reverse DNS, WHOIS/RDAP, and DNSBL checks.
+- `audit-dns-migration` - Pre-cutover DNS, nameserver health, DNSSEC risk check, zone pre-check, BIND/Azure formatting, and global propagation verification.
+- `troubleshoot-global-dns` - Diagnose regional DNS outages, Geo-DNS routing, resolver latency, and RFC 8914 Extended DNS Error filtering across global multi-cloud probes.
+- `dmarc-report-triage` - Parse DMARC RUA and SMTP TLS-RPT reports and enrich failing source IPs with ASN, reverse DNS, WHOIS/RDAP, and DNSBL checks.
+- `triage-email-headers` - Trace raw email `Received` hops and delays, verify SPF/DKIM/DMARC/ARC results, and detect spoofing.
 - `domain-due-diligence` - Passive domain ownership, registration age, Certificate Transparency logs, subdomains, BGP/ASN, GeoIP, and log artifact triage.
+- `audit-robots-and-crawlers` - Build, lint, and test `robots.txt` policies against search and AI crawlers (RFC 9309) and verify bot User-Agents and IPs.
 
 ## Operating Guidelines
 

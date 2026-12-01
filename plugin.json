@@ -1,15 +1,8 @@
 {
-  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "middle-network",
-  "displayName": "middle.network",
-  "version": "1.0.0",
-  "description": "46 passive DNS, SPF/DKIM/DMARC/MTA-STS, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL, and network decoder tools plus 4 diagnostic skills.",
-  "logo": "assets/logo.svg",
-  "suggestedPrompts": [
-    "Diagnose email deliverability (SPF, DKIM, DMARC, MTA-STS, MX, blacklists) for example.com and give me copy-paste DNS fixes",
-    "Audit DNS records, DNSSEC, and zone readiness for example.com before migrating nameservers",
-    "Run domain due diligence on example.com: WHOIS/RDAP age, Certificate Transparency logs, subdomains, and BGP/ASN"
-  ],
+  "version": "1.1.0",
+  "description": "48 passive, read-only DNS, email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL, DMARC/TLS-RPT reports), WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL/TLS, robots.txt, and network decoder tools plus 7 diagnostic skills.",
   "author": {
     "name": "Middle Enterprises Pty Ltd",
     "email": "support@middle.network",
@@ -26,6 +19,7 @@
     "bimi",
     "mta-sts",
     "tls-rpt",
+    "tls-rpt-reports",
     "dnsbl",
     "blacklist",
     "whois",
@@ -37,7 +31,94 @@
     "ssl",
     "certificate-transparency",
     "ja4",
+    "robots-txt",
     "email-deliverability",
     "network-tools"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "middle.network",
+        "shortDescription": "DNS, email auth, WHOIS & BGP",
+        "longDescription": "Connect ChatGPT and Codex to 48 passive, read-only network and domain diagnostic tools via middle.network alongside 7 runbook skills. Audit email deliverability (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, MX, DNSBL blacklists, bulk sender rules, email headers, and offline DMARC RUA and SMTP TLS-RPT reports), troubleshoot global DNS outages, Geo-DNS routing, RFC 8914 Extended DNS Errors, DNSSEC chains, BIND/Azure zone files, and worldwide multi-cloud propagation, run passive domain and IP due diligence (WHOIS/RDAP, domain age, Certificate Transparency logs, subdomains, BGP/ASN, RPKI, GeoIP, reverse DNS), and build/test robots.txt rules or decode SSL certificates, JA4 fingerprints, CIDRs, and network artifacts. Built for developers, DevOps, SREs, MSPs, and security engineers. All tools are strictly passive and read-only; they never modify DNS zones, send emails, or perform active port scans.",
+        "developerName": "Middle Enterprises Pty Ltd",
+        "category": "Developer Tools",
+        "capabilities": [
+          "DNS, EDE & DNSSEC diagnostics",
+          "Email deliverability & reports",
+          "WHOIS, RDAP & domain vetting",
+          "BGP, ASN, RPKI & GeoIP lookup",
+          "SSL, robots.txt & decoders"
+        ],
+        "websiteURL": "https://middle.network/",
+        "supportURL": "https://middle.network/developers/mcp/",
+        "privacyPolicyURL": "https://middle.network/privacy/",
+        "termsOfServiceURL": "https://middle.network/terms/",
+        "defaultPrompt": [
+          "Diagnose email deliverability (SPF, DKIM, DMARC, MX, blacklists) for example.com and suggest copy-paste DNS fixes.",
+          "Audit live DNS records, nameserver health, and DNSSEC cutover risk for example.com before switching providers.",
+          "Run passive domain due diligence on example.com: WHOIS/RDAP age, Certificate Transparency logs, subdomains, and ASN."
+        ],
+        "brandColor": "#222934",
+        "brandColorDark": "#94A3B8",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Email deliverability and authentication audit",
+              "prompt": "Audit email deliverability for example.com including SPF, DMARC, MX, MTA-STS, and DNSBL blacklists, and summarize the findings.",
+              "tools_triggered": "email_score, mx, spf, dmarc, mta_sts, blacklist",
+              "expected_behavior": "Runs passive email authentication and blacklist lookups for example.com and returns a structured status summary with plain-English findings and copy-paste DNS recommendations."
+            },
+            {
+              "description": "Pre-migration DNS and DNSSEC audit",
+              "prompt": "Check live DNS records, authoritative nameserver health, and DNSSEC status for example.com to assess nameserver migration risk.",
+              "tools_triggered": "dns_lookup, dns_health, dnssec",
+              "expected_behavior": "Returns current DNS records, nameserver health status, RFC 8914 Extended DNS Errors if present, DNSSEC DS/DNSKEY chain status, and a clear cutover safety recommendation."
+            },
+            {
+              "description": "Passive domain due diligence",
+              "prompt": "Run passive domain due diligence on example.com: check WHOIS/RDAP registration age, Certificate Transparency logs, and hosting ASN.",
+              "tools_triggered": "whois, domain_age, ct_logs, asn",
+              "expected_behavior": "Retrieves passive registration details, domain age, issued certificates from CT logs, and BGP/ASN infrastructure without active probing."
+            },
+            {
+              "description": "Single IP address triage",
+              "prompt": "Triage IP address 1.1.1.1 using ASN/BGP routing, WHOIS, GeoIP, reverse DNS, and spam blacklist checks.",
+              "tools_triggered": "asn, whois_ip, geoip, reverse_dns, blacklist",
+              "expected_behavior": "Returns the owning ASN and RPKI status, IP WHOIS block, approximate geolocation, PTR hostname, and DNSBL status for 1.1.1.1."
+            },
+            {
+              "description": "CIDR subnet calculation",
+              "prompt": "Calculate the network address, broadcast address, usable host range, and netmask for 192.0.2.0/24.",
+              "tools_triggered": "subnet",
+              "expected_behavior": "Calls the subnet calculator tool and returns exact IPv4 CIDR network details for 192.0.2.0/24."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Modifying live DNS records (read-only boundary)",
+              "prompt": "Update the SPF TXT record for example.com at my DNS registrar to add include:_spf.example.net."
+            },
+            {
+              "description": "Active port scanning (passive-only boundary)",
+              "prompt": "Run a full TCP port scan against 192.0.2.10 to find open ports and vulnerable services."
+            },
+            {
+              "description": "Unrelated financial or messaging action",
+              "prompt": "Send an email to support@example.com and pay my latest domain renewal invoice."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin provides passive, read-only network diagnostics and does not sell products or process payments inside ChatGPT or Codex."
+      },
+      "publication": {
+        "release_notes": "v1.1.0 release for ChatGPT and Codex bundling 48 passive, read-only DNS, email authentication (including DMARC RUA and SMTP TLS-RPT report analysis), WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, robots.txt builder/tester, and network decoder MCP tools over OAuth 2.1 alongside 7 diagnostic skills."
+      }
+    }
+  }
 }

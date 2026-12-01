@@ -1,7 +1,7 @@
 {
   "name": "middle-network",
-  "version": "1.0.0",
-  "description": "46 passive, read-only DNS, email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL), WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, and network decoder tools via https://mcp.middle.network/.",
+  "version": "1.1.0",
+  "description": "48 passive, read-only DNS, email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL, DMARC/TLS-RPT reports), WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL/TLS, robots.txt, and network decoder tools via https://mcp.middle.network/.",
   "contextFileName": "GEMINI.md",
   "settings": [
     {
@@ -17,7 +17,7 @@
       "headers": {
         "Authorization": "Bearer ${MIDDLE_NETWORK_API_KEY}"
       },
-      "description": "Hosted middle.network MCP server (46 passive DNS, email auth, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL, and decoder tools)"
+      "description": "Hosted middle.network MCP server (48 passive DNS, email auth, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL, robots.txt, and decoder tools)"
     }
   }
 }
