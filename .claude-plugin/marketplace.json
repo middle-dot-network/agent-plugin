@@ -12,7 +12,7 @@
     {
       "name": "middle-network",
       "source": "./plugins/claude-code",
-      "description": "48 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/BIMI/TLS-RPT/DNSBL/reports), WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL, robots.txt, and network decoder tools via https://mcp.middle.network/ plus 4 runbook skills.",
+      "description": "48 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/BIMI/TLS-RPT/DNSBL/reports), WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL, robots.txt, and network decoder tools via https://mcp.middle.network/ plus 7 runbook skills.",
       "version": "1.1.0",
       "author": {
         "name": "Middle Enterprises Pty Ltd",

@@ -24,14 +24,17 @@ Pre-configured for every platform (`mcp.json`, `.mcp.json`, `mcp_config.json`, `
 - **Calculators & Decoders:** `subnet` (CIDR), `ip_convert`, `punycode` (IDN), `mac_vendor` (IEEE OUI), `mac_ipv6` (EUI-64), `encoders` (Base64/URL/Hex/JWT), `time_convert`
 - **Meta Tools (0 units):** `list_probes` (multi-cloud Azure/GCP fleet with `providers` & `features` filters), `verify_api_key`
 
-### 2. Four Portable Agent Skills (`skills/*/SKILL.md`)
+### 2. Seven Portable Agent Skills (`skills/*/SKILL.md`)
 
 | Skill | Purpose | Key Tools Used |
 | :--- | :--- | :--- |
-| [`diagnose-email-deliverability`](./skills/diagnose-email-deliverability/SKILL.md) | Audit why mail lands in spam or fails auth, and generate prioritized copy-paste DNS fixes | `email_score`, `spf`, `dkim`, `dmarc`, `mx`, `mta_sts`, `tls_rpt`, `bimi`, `blacklist`, `bulk_sender`, `email_generators` |
-| [`audit-dns-migration`](./skills/audit-dns-migration/SKILL.md) | Pre-cutover DNS, DNSSEC safety check, new nameserver diff, BIND zone lint, and global propagation check | `dns_lookup`, `dns_health`, `dnssec`, `zone_precheck`, `zone_format`, `dns_propagation`, `dns_auth_vs_cache` |
-| [`dmarc-report-triage`](./skills/dmarc-report-triage/SKILL.md) | Parse DMARC RUA `.xml`/`.gz`/`.zip` reports and enrich failing IPs with ASN, rDNS, WHOIS, and DNSBL checks | `dmarc_reports`, `dmarc`, `spf`, `dkim`, `bulk_ip`, `asn`, `reverse_dns`, `whois_ip`, `blacklist` |
+| [`diagnose-email-deliverability`](./skills/diagnose-email-deliverability/SKILL.md) | Audit why mail lands in spam or fails auth, and generate prioritized copy-paste DNS fixes | `email_score`, `spf`, `dkim`, `dmarc`, `mx`, `mta_sts`, `tls_rpt`, `tls_rpt_reports`, `bimi`, `blacklist`, `bulk_sender`, `email_generators` |
+| [`audit-dns-migration`](./skills/audit-dns-migration/SKILL.md) | Pre-cutover DNS, DNSSEC safety check, new nameserver diff, BIND/Azure zone lint, and global propagation check | `dns_lookup`, `dns_health`, `dnssec`, `zone_precheck`, `zone_format`, `list_probes`, `dns_propagation`, `dns_auth_vs_cache` |
+| [`troubleshoot-global-dns`](./skills/troubleshoot-global-dns/SKILL.md) | Diagnose regional DNS outages, Geo-DNS/CDN routing splits, slow resolvers, and RFC 8914 EDE filtering across global multi-cloud probes | `list_probes`, `dns_propagation`, `dns_auth_vs_cache`, `dns_speed`, `dns_health`, `dnssec`, `geoip`, `asn` |
+| [`dmarc-report-triage`](./skills/dmarc-report-triage/SKILL.md) | Parse DMARC RUA (`.xml`/`.gz`/`.zip`) and SMTP TLS-RPT (`.json`/`.gz`/`.zip`) reports and enrich failing IPs with ASN, rDNS, WHOIS, and DNSBL checks | `dmarc_reports`, `tls_rpt_reports`, `dmarc`, `spf`, `dkim`, `bulk_ip`, `asn`, `reverse_dns`, `whois_ip`, `blacklist` |
+| [`triage-email-headers`](./skills/triage-email-headers/SKILL.md) | Trace raw email `Received` hops and delays, verify SPF/DKIM/DMARC/ARC results, and enrich originating IPs to detect spoofing | `email_headers`, `spf`, `dkim`, `dmarc`, `asn`, `whois_ip`, `geoip`, `reverse_dns`, `blacklist`, `time_convert` |
 | [`domain-due-diligence`](./skills/domain-due-diligence/SKILL.md) | Passive vendor/domain vetting, look-alike/phishing checks, and IP/User-Agent/JA4/PEM log triage | `whois`, `domain_age`, `punycode`, `ct_logs`, `subdomains`, `asn`, `whois_ip`, `geoip`, `blacklist`, `ja4`, `cert_decoder` |
+| [`audit-robots-and-crawlers`](./skills/audit-robots-and-crawlers/SKILL.md) | Build, lint, and test `robots.txt` policies against search and AI crawlers (RFC 9309) and verify bot UAs/IPs from logs | `robots_builder`, `user_agent`, `reverse_dns`, `asn`, `whois_ip` |
 
 ## Installation
 
@@ -82,7 +85,7 @@ node scripts/build-openai-zip.mjs
 
 ### Portable Agent Skills Only (`npx skills` for Codex, Cursor, Copilot, Claude Code, Antigravity)
 
-Install just the 4 `SKILL.md` runbooks into any `agentskills.io`-compatible agent:
+Install just the 7 `SKILL.md` runbooks into any `agentskills.io`-compatible agent:
 
 ```bash
 npx skills add middle-dot-network/agent-plugin
@@ -118,8 +121,11 @@ npx skills add middle-dot-network/agent-plugin
 └── skills/
     ├── diagnose-email-deliverability/SKILL.md
     ├── audit-dns-migration/SKILL.md
+    ├── troubleshoot-global-dns/SKILL.md
     ├── dmarc-report-triage/SKILL.md
-    └── domain-due-diligence/SKILL.md
+    ├── triage-email-headers/SKILL.md
+    ├── domain-due-diligence/SKILL.md
+    └── audit-robots-and-crawlers/SKILL.md
 ```
 
 ## Privacy & Terms

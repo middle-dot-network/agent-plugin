@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "middle-network",
   "version": "1.1.0",
-  "description": "48 passive, read-only DNS, email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL, DMARC/TLS-RPT reports), WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL/TLS, robots.txt, and network decoder tools plus 4 diagnostic skills.",
+  "description": "48 passive, read-only DNS, email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL, DMARC/TLS-RPT reports), WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL/TLS, robots.txt, and network decoder tools plus 7 diagnostic skills.",
   "author": {
     "name": "Middle Enterprises Pty Ltd",
     "email": "support@middle.network",
@@ -40,7 +40,7 @@
       "interface": {
         "displayName": "middle.network",
         "shortDescription": "DNS, email auth, WHOIS & BGP",
-        "longDescription": "Connect ChatGPT and Codex to 48 passive, read-only network and domain diagnostic tools via middle.network alongside 4 runbook skills. Audit email deliverability (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, MX, DNSBL blacklists, bulk sender rules, and offline DMARC RUA and SMTP TLS-RPT report analysis), verify DNS records, RFC 8914 Extended DNS Errors, DNSSEC chains, BIND/Azure zone files, and worldwide multi-cloud propagation before nameserver migrations, run passive domain and IP due diligence (WHOIS/RDAP, domain age, Certificate Transparency logs, subdomains, BGP/ASN, RPKI, GeoIP, reverse DNS), and build/test robots.txt rules or decode SSL certificates, JA4 fingerprints, CIDRs, and network artifacts. Built for developers, DevOps, SREs, MSPs, and security engineers. All tools are strictly passive and read-only; they never modify DNS zones, send emails, or perform active port scans.",
+        "longDescription": "Connect ChatGPT and Codex to 48 passive, read-only network and domain diagnostic tools via middle.network alongside 7 runbook skills. Audit email deliverability (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, MX, DNSBL blacklists, bulk sender rules, email headers, and offline DMARC RUA and SMTP TLS-RPT reports), troubleshoot global DNS outages, Geo-DNS routing, RFC 8914 Extended DNS Errors, DNSSEC chains, BIND/Azure zone files, and worldwide multi-cloud propagation, run passive domain and IP due diligence (WHOIS/RDAP, domain age, Certificate Transparency logs, subdomains, BGP/ASN, RPKI, GeoIP, reverse DNS), and build/test robots.txt rules or decode SSL certificates, JA4 fingerprints, CIDRs, and network artifacts. Built for developers, DevOps, SREs, MSPs, and security engineers. All tools are strictly passive and read-only; they never modify DNS zones, send emails, or perform active port scans.",
         "developerName": "Middle Enterprises Pty Ltd",
         "category": "Developer Tools",
         "capabilities": [
@@ -117,7 +117,7 @@
         "commerce_description": "This plugin provides passive, read-only network diagnostics and does not sell products or process payments inside ChatGPT or Codex."
       },
       "publication": {
-        "release_notes": "v1.1.0 release for ChatGPT and Codex bundling 48 passive, read-only DNS, email authentication (including DMARC RUA and SMTP TLS-RPT report analysis), WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, robots.txt builder/tester, and network decoder MCP tools over OAuth 2.1 alongside 4 diagnostic skills."
+        "release_notes": "v1.1.0 release for ChatGPT and Codex bundling 48 passive, read-only DNS, email authentication (including DMARC RUA and SMTP TLS-RPT report analysis), WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, robots.txt builder/tester, and network decoder MCP tools over OAuth 2.1 alongside 7 diagnostic skills."
       }
     }
   }

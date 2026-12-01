@@ -145,7 +145,7 @@ jobs:
           }
 
           const skills = readdirSync('skills');
-          assert.equal(skills.length, 4);
+          assert.equal(skills.length, 7);
           for (const s of skills) {
             const rootMd = readFileSync(`skills/${s}/SKILL.md`, 'utf8');
             const ccMd = readFileSync(`plugins/claude-code/skills/${s}/SKILL.md`, 'utf8');
