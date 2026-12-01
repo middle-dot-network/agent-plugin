@@ -59,7 +59,25 @@ gemini extensions install https://github.com/middle-dot-network/agent-plugin
 
 ### Google Antigravity
 
-Clone or copy this repository into `~/.gemini/config/plugins/middle-network/` (or your workspace `.agents/plugins/middle-network/`), with `MIDDLE_NETWORK_API_KEY` set in your environment.
+Install from GitHub with the Antigravity CLI, or clone this repository into `~/.gemini/config/plugins/middle-network/` (or your workspace `.agents/plugins/middle-network/`):
+
+```bash
+agy plugin install https://github.com/middle-dot-network/agent-plugin
+```
+
+### ChatGPT & Codex (Agent Plugins 1.0)
+
+Add this repository as a Codex plugin marketplace:
+
+```bash
+codex plugin marketplace add middle-dot-network/agent-plugin
+```
+
+To build a clean submission ZIP for [platform.openai.com/plugins](https://platform.openai.com/plugins):
+
+```bash
+node scripts/build-openai-zip.mjs
+```
 
 ### Portable Agent Skills Only (`npx skills` for Codex, Cursor, Copilot, Claude Code, Antigravity)
 
@@ -73,18 +91,29 @@ npx skills add middle-dot-network/agent-plugin
 
 ```text
 .
+├── plugin.json                        # Agent Plugins 1.0 manifest (ChatGPT & Codex)
+├── mcp.json                           # Agent Plugins 1.0 remote HTTP MCP config (OAuth discovery)
+├── .agents/
+│   └── plugins/marketplace.json       # Codex repo marketplace catalog
+├── .antigravity-plugin/
+│   └── plugin.json                    # Google Antigravity plugin manifest
+├── mcp_config.json                    # Google Antigravity remote HTTP MCP config
 ├── .claude-plugin/
-│   ├── marketplace.json       # Claude Code plugin marketplace manifest
-│   └── plugin.json            # Claude Code plugin manifest
-├── .mcp.json                  # Claude Code remote HTTP MCP config
-├── plugin.json                # Google Antigravity plugin manifest
-├── mcp_config.json            # Google Antigravity remote HTTP MCP config
-├── gemini-extension.json      # Gemini CLI extension manifest (with keychain API key prompt)
-├── GEMINI.md                  # Gemini CLI session context
+│   └── marketplace.json               # Claude Code plugin marketplace manifest
+├── plugins/claude-code/               # Clean Claude Code Directory bundle
+├── .cursor-plugin/
+│   └── plugin.json                    # Cursor plugin manifest
+├── .mcp.json                          # Claude Code / Cursor remote HTTP MCP config
+├── gemini-extension.json              # Gemini CLI extension manifest (with keychain API key prompt)
+├── GEMINI.md                          # Gemini CLI session context
 ├── rules/
-│   └── AGENTS.md              # Antigravity always-on plugin guidelines
+│   ├── AGENTS.md                      # Antigravity always-on plugin guidelines
+│   └── middle-network.mdc             # Cursor rule
 ├── assets/
-│   └── logo.svg               # 1:1 square logo asset
+│   ├── icon.png                       # 512x512 square PNG icon (ChatGPT & Codex)
+│   └── logo.svg                       # 1:1 square SVG logo asset (Antigravity & Cursor)
+├── scripts/
+│   └── build-openai-zip.mjs           # Builds dist/middle-network-openai-plugin.zip
 └── skills/
     ├── diagnose-email-deliverability/SKILL.md
     ├── audit-dns-migration/SKILL.md

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "middle-network",
+  "displayName": "middle.network",
+  "version": "1.0.0",
+  "description": "46 passive, read-only DNS, email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL), WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, and network decoder tools plus 4 diagnostic skills.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Diagnose email deliverability (SPF, DKIM, DMARC, MTA-STS, MX, blacklists) for example.com and give me copy-paste DNS fixes",
+    "Audit DNS records, DNSSEC, and zone readiness for example.com before migrating nameservers",
+    "Run domain due diligence on example.com: WHOIS/RDAP age, Certificate Transparency logs, subdomains, and BGP/ASN"
+  ],
+  "author": {
+    "name": "Middle Enterprises Pty Ltd",
+    "email": "support@middle.network",
+    "url": "https://middle.network/"
+  },
+  "homepage": "https://middle.network/developers/mcp/",
+  "repository": "https://github.com/middle-dot-network/agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "dns",
+    "spf",
+    "dkim",
+    "dmarc",
+    "bimi",
+    "mta-sts",
+    "tls-rpt",
+    "dnsbl",
+    "blacklist",
+    "whois",
+    "rdap",
+    "asn",
+    "bgp",
+    "rpki",
+    "geoip",
+    "ssl",
+    "certificate-transparency",
+    "ja4",
+    "email-deliverability",
+    "network-tools"
+  ]
+}

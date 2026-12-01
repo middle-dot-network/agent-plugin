@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-      - name: Validate JSON manifests, skills, Claude Directory subfolder, and copy rules
+      - name: Validate JSON manifests, skills, Claude & OpenAI packages, and copy rules
         run: |
           node --input-type=module <<'EOF'
           import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
@@ -22,6 +22,9 @@ jobs:
 
           const jsonFiles = [
             'plugin.json',
+            'mcp.json',
+            '.antigravity-plugin/plugin.json',
+            '.agents/plugins/marketplace.json',
             'mcp_config.json',
             '.mcp.json',
             '.claude-plugin/marketplace.json',
@@ -36,14 +39,64 @@ jobs:
             JSON.parse(raw);
           }
 
-          const agy = JSON.parse(readFileSync('plugin.json', 'utf8'));
+          // Agent Plugins 1.0.0 root manifest (OpenAI ChatGPT & Codex)
+          const portable = JSON.parse(readFileSync('plugin.json', 'utf8'));
+          assert.equal(portable.$schema, 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json');
+          const allowedPortableKeys = new Set([
+            '$schema', 'name', 'version', 'description', 'author',
+            'homepage', 'repository', 'license', 'keywords', 'extensions',
+          ]);
+          for (const k of Object.keys(portable)) {
+            assert.ok(allowedPortableKeys.has(k), `Unknown Agent Plugins 1.0.0 plugin.json key: ${k}`);
+          }
+          assert.match(portable.name, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+          assert.ok(portable.keywords.length <= 25, 'OpenAI allows at most 25 keywords');
+
+          const openai = portable.extensions?.['com.openai'];
+          assert.ok(openai?.interface, 'Missing extensions["com.openai"].interface');
+          const ui = openai.interface;
+          assert.ok(ui.displayName.length > 0 && ui.displayName.length <= 30, 'displayName must be 1-30 chars');
+          assert.ok(ui.shortDescription.length > 0 && ui.shortDescription.length <= 30, 'shortDescription must be 1-30 chars');
+          assert.ok(ui.longDescription.length > 0 && ui.longDescription.length <= 4000, 'longDescription must be 1-4000 chars');
+          assert.ok(ui.developerName.length > 0 && ui.developerName.length <= 80, 'developerName must be 1-80 chars');
+          assert.ok(ui.capabilities.length <= 20, 'At most 20 capabilities allowed');
+          assert.ok(ui.defaultPrompt.length >= 1 && ui.defaultPrompt.length <= 3, 'At most 3 defaultPrompt items');
+          for (const p of ui.defaultPrompt) {
+            assert.ok(p.length <= 128, `defaultPrompt exceeds 128 chars: ${p}`);
+            assert.ok(!p.includes('@'), `defaultPrompt must omit @mentions: ${p}`);
+          }
+          for (const urlField of ['websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL']) {
+            assert.match(ui[urlField], /^https:\/\//, `${urlField} must be HTTPS`);
+          }
+          for (const iconField of ['composerIcon', 'logo']) {
+            assert.ok(ui[iconField].startsWith('./'), `${iconField} must start with ./`);
+            const iconPath = ui[iconField].slice(2);
+            assert.ok(existsSync(iconPath), `Missing OpenAI icon asset: ${iconPath}`);
+            const png = readFileSync(iconPath);
+            const width = png.readUInt32BE(16);
+            const height = png.readUInt32BE(20);
+            assert.equal(width, height, `${iconPath} must be square`);
+            assert.ok(width >= 48 && width <= 4096, `${iconPath} must be 48-4096px`);
+          }
+          assert.equal(openai.review?.test_cases?.positive?.length, 5, 'OpenAI MCP review requires 5 positive test cases');
+          assert.equal(openai.review?.test_cases?.negative?.length, 3, 'OpenAI MCP review requires 3 negative test cases');
+
+          // Agent Plugins 1.0.0 mcp.json (OpenAI ChatGPT & Codex)
+          const portableMcp = JSON.parse(readFileSync('mcp.json', 'utf8'));
+          assert.equal(portableMcp.$schema, 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json');
+          assert.equal(portableMcp.mcpServers['middle-network'].type, 'streamable-http');
+          assert.equal(portableMcp.mcpServers['middle-network'].url, 'https://mcp.middle.network/');
+          assert.equal(portableMcp.mcpServers['middle-network'].headers, undefined);
+
+          // Google Antigravity manifest (.antigravity-plugin/plugin.json)
+          const agy = JSON.parse(readFileSync('.antigravity-plugin/plugin.json', 'utf8'));
           const allowedAgyKeys = new Set([
             '$schema', 'name', 'displayName', 'version', 'description', 'logo',
             'author', 'homepage', 'repository', 'license', 'keywords',
             'skills', 'suggestedPrompts', 'disabled', 'extensions',
           ]);
           for (const k of Object.keys(agy)) {
-            assert.ok(allowedAgyKeys.has(k), `Unknown plugin.json key: ${k}`);
+            assert.ok(allowedAgyKeys.has(k), `Unknown .antigravity-plugin/plugin.json key: ${k}`);
           }
           assert.equal(typeof agy.repository, 'string');
           assert.ok(existsSync(agy.logo), `Missing logo asset: ${agy.logo}`);
@@ -61,7 +114,7 @@ jobs:
           assert.equal(ccMcp.mcpServers['middle-network'].url, 'https://mcp.middle.network/');
           assert.equal(ccMcp.mcpServers['middle-network'].headers.Authorization, 'Bearer ${user_config.api_key}');
 
-          // Ensure plugins/claude-code only contains Markdown or JSON files (no svg, mdc, scripts, AGENTS.md)
+          // Ensure plugins/claude-code only contains Markdown, JSON, or PNG files (no svg, mdc, scripts, AGENTS.md)
           function walk(dir) {
             const out = [];
             for (const entry of readdirSync(dir)) {
@@ -93,5 +146,7 @@ jobs:
           for (const f of ['README.md', 'GEMINI.md', 'rules/AGENTS.md', 'rules/middle-network.mdc']) {
             assert.ok(!readFileSync(f, 'utf8').includes('\u2014'), `${f} contains an em-dash`);
           }
-          console.log('All plugin manifest, Claude Directory subfolder, and skill checks passed.');
+          console.log('All plugin manifest, OpenAI/Codex, Antigravity, Claude Directory, and skill checks passed.');
           EOF
+      - name: Build OpenAI plugin submission ZIP
+        run: node scripts/build-openai-zip.mjs

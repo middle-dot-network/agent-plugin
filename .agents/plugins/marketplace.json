@@ -1,0 +1,20 @@
+{
+  "name": "middle-network",
+  "interface": {
+    "displayName": "middle.network Plugins"
+  },
+  "plugins": [
+    {
+      "name": "middle-network",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
