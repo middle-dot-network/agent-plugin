@@ -5,23 +5,24 @@
 [![Validate](https://github.com/middle-dot-network/agent-plugin/actions/workflows/validate.yml/badge.svg)](https://github.com/middle-dot-network/agent-plugin/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE.md)
 
-Official multi-platform agent plugin and portable **Agent Skills** (`agentskills.io`) bundle for **[middle.network](https://middle.network/)** - connecting **Claude Code**, **Google Antigravity**, **Gemini CLI**, **Cursor**, **Codex**, and any MCP-compatible coding agent to **46 passive, read-only DNS, email authentication, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, and network decoder tools** over Streamable HTTP (`https://mcp.middle.network/`).
+Official multi-platform agent plugin and portable **Agent Skills** (`agentskills.io`) bundle for **[middle.network](https://middle.network/)** - connecting **Claude Code**, **Google Antigravity**, **Gemini CLI**, **Cursor**, **ChatGPT**, **Codex**, and any MCP-compatible coding agent to **48 passive, read-only DNS, email authentication, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, robots.txt, and network decoder tools** over Streamable HTTP (`https://mcp.middle.network/` for API keys and `https://mcp.middle.network/oauth/mcp` for OAuth 2.1).
 
-- **Remote MCP Endpoint:** `https://mcp.middle.network/` (zero local runtime or Docker needed)
+- **Remote MCP Endpoint (API Key):** `https://mcp.middle.network/` (zero local runtime or Docker needed)
+- **Remote MCP Endpoint (OAuth 2.1 + PKCE):** `https://mcp.middle.network/oauth/mcp` (ChatGPT, Codex, Claude.ai Connectors)
 - **Free API Key:** [middle.network/account/api-keys/](https://middle.network/account/api-keys/) (`mn_live_...`)
 - **MCP Documentation:** [middle.network/developers/mcp/](https://middle.network/developers/mcp/)
 - **MCP Registry Repo:** [middle-dot-network/mcp](https://github.com/middle-dot-network/mcp)
 
 ## What Is Included
 
-### 1. Remote MCP Server (`https://mcp.middle.network/`)
-Pre-configured for every platform (`.mcp.json`, `mcp_config.json`, `gemini-extension.json`) with all 46 passive, read-only tools (`readOnlyHint: true`, `destructiveHint: false`):
-- **DNS & Propagation:** `dns_lookup`, `dns_record`, `dns_propagation`, `reverse_dns`, `dnssec`, `dns_health`, `dns_auth_vs_cache`, `dns_speed`, `subdomains`, `zone_precheck`, `zone_format`
-- **Email Auth & Deliverability:** `mx`, `spf`, `dkim`, `dmarc`, `bimi`, `mta_sts`, `tls_rpt`, `blacklist` (DNSBL/RBL), `email_headers`, `bulk_sender`, `email_score`, `email_generators`, `dmarc_reports` (`.xml`/`.gz`/`.zip`)
-- **SSL/TLS & Fingerprints:** `ct_logs`, `cert_decoder` (X.509/PEM/CSR), `ja4` (JA4/JA4+), `user_agent`
+### 1. Remote MCP Server (`https://mcp.middle.network/` & `/oauth/mcp`)
+Pre-configured for every platform (`mcp.json`, `.mcp.json`, `mcp_config.json`, `gemini-extension.json`) with all 48 passive, read-only tools (`readOnlyHint: true`, `destructiveHint: false`):
+- **DNS & Propagation (with RFC 8914 Extended DNS Errors):** `dns_lookup`, `dns_record`, `dns_propagation`, `reverse_dns`, `dnssec`, `dns_health`, `dns_auth_vs_cache`, `dns_speed`, `subdomains`, `zone_precheck`, `zone_format` (BIND & Azure DNS text/file)
+- **Email Auth, Deliverability & Reports:** `mx`, `spf`, `dkim`, `dmarc`, `bimi`, `mta_sts`, `tls_rpt`, `blacklist` (DNSBL/RBL), `email_headers`, `bulk_sender`, `email_score`, `email_generators`, `dmarc_reports` (`.xml`/`.gz`/`.zip`), `tls_rpt_reports` (`.json`/`.json.gz`/`.gz`/`.zip`)
+- **SSL/TLS, Fingerprints & Crawlers:** `ct_logs`, `cert_decoder` (X.509/PEM/CSR), `ja4` (JA4/JA4+), `user_agent`, `robots_builder` (offline `robots.txt` builder & verified bot tester)
 - **BGP/ASN, WHOIS/RDAP & GeoIP:** `asn` (BGP/RPKI/IXP), `whois`, `whois_ip`, `domain_age`, `domain_available`, `geoip`, `reverse_ip`, `bulk_ip`, `my_ip`
 - **Calculators & Decoders:** `subnet` (CIDR), `ip_convert`, `punycode` (IDN), `mac_vendor` (IEEE OUI), `mac_ipv6` (EUI-64), `encoders` (Base64/URL/Hex/JWT), `time_convert`
-- **Meta Tools (0 units):** `list_probes`, `verify_api_key`
+- **Meta Tools (0 units):** `list_probes` (multi-cloud Azure/GCP fleet with `providers` & `features` filters), `verify_api_key`
 
 ### 2. Four Portable Agent Skills (`skills/*/SKILL.md`)
 

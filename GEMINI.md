@@ -1,6 +1,6 @@
 # middle.network Extension Context
 
-You have access to the hosted **middle.network** MCP server (`https://mcp.middle.network/`) with 46 passive, read-only tools for DNS, email deliverability (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL blacklists, DMARC RUA `.xml`/`.gz`/`.zip` reports), WHOIS/RDAP, BGP/ASN/RPKI, GeoIP, Certificate Transparency, X.509/PEM/CSR decoding, JA4/JA4+ fingerprints, User-Agent/bot lookup, and network calculators.
+You have access to the hosted **middle.network** MCP server (`https://mcp.middle.network/`) with 48 passive, read-only tools for DNS (including RFC 8914 Extended DNS Errors and BIND/Azure zone linting), email deliverability (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL blacklists, DMARC RUA `.xml`/`.gz`/`.zip` reports, and SMTP TLS-RPT `.json`/`.gz`/`.zip` reports), WHOIS/RDAP, BGP/ASN/RPKI, GeoIP, Certificate Transparency, X.509/PEM/CSR decoding, JA4/JA4+ fingerprints, User-Agent/bot lookup, offline `robots.txt` building/testing, and network calculators.
 
 ## Bundled Skills
 

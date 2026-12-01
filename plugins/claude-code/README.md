@@ -1,6 +1,6 @@
 # middle.network Plugin for Claude Code
 
-Connect Claude Code to the hosted **[middle.network](https://middle.network/)** MCP server (`https://mcp.middle.network/`) for **46 passive, read-only DNS, email authentication, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, and network decoder tools**, plus **4 diagnostic skills**.
+Connect Claude Code to the hosted **[middle.network](https://middle.network/)** MCP server (`https://mcp.middle.network/`) for **48 passive, read-only DNS, email authentication, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, robots.txt, and network decoder tools**, plus **4 diagnostic skills**.
 
 - **Remote MCP Endpoint:** `https://mcp.middle.network/` (Streamable HTTP, no local runtime required)
 - **Free API Key:** [middle.network/account/api-keys/](https://middle.network/account/api-keys/) (`mn_live_...`)

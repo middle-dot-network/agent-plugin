@@ -3,7 +3,7 @@
   "mcpServers": {
     "middle-network": {
       "type": "streamable-http",
-      "url": "https://mcp.middle.network/"
+      "url": "https://mcp.middle.network/oauth/mcp"
     }
   }
 }

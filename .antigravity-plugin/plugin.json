@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "middle-network",
   "displayName": "middle.network",
-  "version": "1.0.0",
-  "description": "46 passive, read-only DNS, email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL), WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, and network decoder tools plus 4 diagnostic skills.",
+  "version": "1.1.0",
+  "description": "48 passive, read-only DNS, email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL, DMARC/TLS-RPT reports), WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL/TLS, robots.txt, and network decoder tools plus 4 diagnostic skills.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Diagnose email deliverability (SPF, DKIM, DMARC, MTA-STS, MX, blacklists) for example.com and give me copy-paste DNS fixes",

@@ -29,7 +29,7 @@ Call these `middle-network` MCP tools in parallel where independent:
    - `dmarc` (`{ "domain": "<domain>" }`) - check policy (`p=none`/`quarantine`/`reject`), alignment (`adkim`/`aspf`), `pct`, and `rua`/`ruf` addresses.
 3. **Transport security & brand trust:**
    - `mta_sts` (`{ "domain": "<domain>" }`) - verify `_mta-sts` TXT record and HTTPS policy file (`enforce`/`testing`).
-   - `tls_rpt` (`{ "domain": "<domain>" }`) - verify `_smtp._tls` reporting TXT record.
+   - `tls_rpt` (`{ "domain": "<domain>" }`) - verify `_smtp._tls` reporting TXT record. If the user also attaches an SMTP TLS-RPT report (`.json`, `.json.gz`, `.gz`, or `.zip`), run `tls_rpt_reports` to inspect TLS session pass/fail totals and MTA-STS/DANE failure codes.
    - `bimi` (`{ "domain": "<domain>" }`) - check `default._bimi` SVG Tiny PS logo and VMC/CMC mark certificate if applicable.
 4. **Reputation & provider rules:**
    - `blacklist` (`{ "target": "<domain>" }`) - and run again for any sending IP provided by the user.

@@ -81,15 +81,16 @@ jobs:
           assert.equal(openai.review?.test_cases?.positive?.length, 5, 'OpenAI MCP review requires 5 positive test cases');
           assert.equal(openai.review?.test_cases?.negative?.length, 3, 'OpenAI MCP review requires 3 negative test cases');
 
-          // Agent Plugins 1.0.0 mcp.json (OpenAI ChatGPT & Codex)
+          // Agent Plugins 1.0.0 mcp.json (OpenAI ChatGPT & Codex - strict OAuth 2.1 endpoint)
           const portableMcp = JSON.parse(readFileSync('mcp.json', 'utf8'));
           assert.equal(portableMcp.$schema, 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json');
           assert.equal(portableMcp.mcpServers['middle-network'].type, 'streamable-http');
-          assert.equal(portableMcp.mcpServers['middle-network'].url, 'https://mcp.middle.network/');
+          assert.equal(portableMcp.mcpServers['middle-network'].url, 'https://mcp.middle.network/oauth/mcp');
           assert.equal(portableMcp.mcpServers['middle-network'].headers, undefined);
 
           // Google Antigravity manifest (.antigravity-plugin/plugin.json)
           const agy = JSON.parse(readFileSync('.antigravity-plugin/plugin.json', 'utf8'));
+          assert.equal(agy.version, portable.version, 'Antigravity version drifted from root plugin.json');
           const allowedAgyKeys = new Set([
             '$schema', 'name', 'displayName', 'version', 'description', 'logo',
             'author', 'homepage', 'repository', 'license', 'keywords',
@@ -107,12 +108,22 @@ jobs:
 
           // Claude Code Directory subfolder strictness checks
           const ccPlugin = JSON.parse(readFileSync('plugins/claude-code/.claude-plugin/plugin.json', 'utf8'));
+          assert.equal(ccPlugin.version, portable.version, 'Claude Code version drifted from root plugin.json');
           assert.equal(ccPlugin.userConfig?.api_key?.sensitive, true);
           assert.equal(ccPlugin.privacyPolicyUrl, 'https://middle.network/privacy/');
           const ccMcp = JSON.parse(readFileSync('plugins/claude-code/.mcp.json', 'utf8'));
           assert.equal(ccMcp.mcpServers['middle-network'].type, 'http');
           assert.equal(ccMcp.mcpServers['middle-network'].url, 'https://mcp.middle.network/');
           assert.equal(ccMcp.mcpServers['middle-network'].headers.Authorization, 'Bearer ${user_config.api_key}');
+
+          // Verify Cursor, Gemini CLI, and Claude marketplace versions stay in sync
+          const cursorPlugin = JSON.parse(readFileSync('.cursor-plugin/plugin.json', 'utf8'));
+          assert.equal(cursorPlugin.version, portable.version, 'Cursor version drifted');
+          const geminiExt = JSON.parse(readFileSync('gemini-extension.json', 'utf8'));
+          assert.equal(geminiExt.version, portable.version, 'Gemini CLI version drifted');
+          const ccMarketplace = JSON.parse(readFileSync('.claude-plugin/marketplace.json', 'utf8'));
+          assert.equal(ccMarketplace.metadata.version, portable.version, 'Claude marketplace version drifted');
+          assert.equal(ccMarketplace.plugins[0].version, portable.version, 'Claude marketplace plugin version drifted');
 
           // Ensure plugins/claude-code only contains Markdown, JSON, or PNG files (no svg, mdc, scripts, AGENTS.md)
           function walk(dir) {

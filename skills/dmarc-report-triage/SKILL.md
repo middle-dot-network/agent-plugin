@@ -13,7 +13,7 @@ Parse DMARC aggregate (`RUA`) reports and investigate failing sending IPs using 
 
 ## Inputs to Confirm
 
-- **DMARC report content:** Raw XML text, or base64-encoded `.xml`, `.gz`, or `.zip` archive payload.
+- **DMARC or TLS-RPT report content:** Raw DMARC RUA XML text or base64-encoded `.xml`, `.gz`, or `.zip` archive payload. If the user instead supplies an SMTP TLS-RPT (RFC 8460) report (`.json`, `.json.gz`, `.gz`, or `.zip`), run `tls_rpt_reports` alongside `mta_sts` and `tls_rpt` to triage SMTP TLS negotiation failures.
 - **Policy domain** (extracted from the report, or supplied by the user).
 
 ## Triage Workflow
