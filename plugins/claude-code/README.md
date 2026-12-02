@@ -1,6 +1,6 @@
 # middle.network Plugin for Claude Code
 
-Connect Claude Code to the hosted **[middle.network](https://middle.network/)** MCP server (`https://mcp.middle.network/`) for **48 passive, read-only DNS, email authentication, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, robots.txt, and network decoder tools**, plus **7 diagnostic skills**.
+Connect Claude Code to the hosted **[middle.network](https://middle.network/)** MCP server (`https://mcp.middle.network/`) for **80 read-only DNS, email authentication, HTTP/TLS, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools**, plus **7 diagnostic skills**.
 
 - **Remote MCP Endpoint:** `https://mcp.middle.network/` (Streamable HTTP, no local runtime required)
 - **Free API Key:** [middle.network/account/api-keys/](https://middle.network/account/api-keys/) (`mn_live_...`)
@@ -22,7 +22,7 @@ When you install this plugin, Claude Code prompts you for your **middle.network 
 
 - `diagnose-email-deliverability` - Audit SPF, DKIM, DMARC, MX, BIMI, MTA-STS, TLS-RPT, blacklists, and bulk sender rules with prioritized copy-paste DNS fixes.
 - `audit-dns-migration` - Pre-cutover DNS, nameserver health, DNSSEC risk check, new nameserver diff, BIND/Azure zone lint, and global propagation verification.
-- `troubleshoot-global-dns` - Diagnose regional DNS outages, Geo-DNS routing splits, slow resolvers, and RFC 8914 Extended DNS Error filtering across global multi-cloud probes.
+- `troubleshoot-global-dns` - Diagnose regional DNS outages, Geo-DNS routing splits, slow resolvers, RFC 8914 Extended DNS Error filtering, and HTTP geoblocking across global probes.
 - `dmarc-report-triage` - Parse DMARC RUA (`.xml`/`.gz`/`.zip`) and SMTP TLS-RPT (`.json`/`.gz`/`.zip`) reports and enrich failing source IPs with ASN, reverse DNS, WHOIS/RDAP, and DNSBL checks.
 - `triage-email-headers` - Trace raw email `Received` hops and delays, verify SPF/DKIM/DMARC/ARC results, and enrich originating IPs to detect spoofing.
 - `domain-due-diligence` - Passive vendor/domain vetting (WHOIS/RDAP, domain age, Certificate Transparency logs, subdomains, BGP/ASN, GeoIP) and log artifact triage (IP, User-Agent, JA4, PEM).
