@@ -2,17 +2,17 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "middle-network",
   "displayName": "middle.network",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "80 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools plus 7 diagnostic skills.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Diagnose email deliverability (SPF, DKIM, DMARC, MTA-STS, MX, blacklists) for example.com and give me copy-paste DNS fixes",
     "Audit DNS records, DNSSEC, and zone readiness for example.com before migrating nameservers",
-    "Run domain due diligence on example.com: WHOIS/RDAP age, Certificate Transparency logs, subdomains, and BGP/ASN"
+    "Run a Domain Health Check on example.com across DNS, email auth, web headers, TLS, and WHOIS"
   ],
   "author": {
     "name": "Middle Enterprises Pty Ltd",
-    "email": "support@middle.network",
+    "email": "hello@middle.network",
     "url": "https://middle.network/"
   },
   "homepage": "https://middle.network/developers/mcp/",
@@ -26,6 +26,7 @@
     "bimi",
     "mta-sts",
     "tls-rpt",
+    "tls-rpt-reports",
     "dnsbl",
     "blacklist",
     "whois",
@@ -35,8 +36,10 @@
     "rpki",
     "geoip",
     "ssl",
+    "http",
     "certificate-transparency",
     "ja4",
+    "robots-txt",
     "email-deliverability",
     "network-tools"
   ]
