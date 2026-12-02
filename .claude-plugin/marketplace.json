@@ -2,11 +2,11 @@
   "name": "middle-network",
   "owner": {
     "name": "Middle Enterprises Pty Ltd",
-    "email": "support@middle.network"
+    "email": "hello@middle.network"
   },
   "metadata": {
     "description": "Official middle.network plugin for DNS, email deliverability (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/BIMI/TLS-RPT/DNSBL/reports), HTTP/TLS, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoding.",
-    "version": "1.2.0"
+    "version": "1.2.1"
   },
   "plugins": [
     {
@@ -14,10 +14,10 @@
       "displayName": "middle.network",
       "source": "./plugins/claude-code",
       "description": "80 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools via https://mcp.middle.network/ plus 7 runbook skills.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": {
         "name": "Middle Enterprises Pty Ltd",
-        "email": "support@middle.network"
+        "email": "hello@middle.network"
       },
       "homepage": "https://middle.network/developers/mcp/",
       "repository": "https://github.com/middle-dot-network/agent-plugin",

@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "middle-network",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "80 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools plus 7 diagnostic skills.",
   "author": {
     "name": "Middle Enterprises Pty Ltd",
-    "email": "support@middle.network",
+    "email": "hello@middle.network",
     "url": "https://middle.network/"
   },
   "homepage": "https://middle.network/developers/mcp/",
@@ -118,7 +118,7 @@
         "commerce_description": "This plugin provides read-only network and domain diagnostics and does not sell products or process payments inside ChatGPT or Codex."
       },
       "publication": {
-        "release_notes": "v1.2.0 release for ChatGPT and Codex bundling all 80 read-only DNS, email authentication (including SMTP/DANE and DMARC/TLS-RPT report analysis), HTTP/TLS, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder MCP tools over OAuth 2.1 with canonical <iso2>-<city> global probe locations alongside 7 diagnostic skills."
+        "release_notes": "v1.2.1 maintenance release aligning contact metadata, icon dimensions, and cross-platform manifests for all 80 read-only middle.network MCP tools (DNS, email auth, HTTP/TLS, geoblock, Domain Health Check, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoders) over OAuth 2.1 alongside 7 diagnostic skills."
       }
     }
   }
