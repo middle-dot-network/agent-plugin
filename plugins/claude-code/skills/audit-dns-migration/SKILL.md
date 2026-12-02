@@ -9,7 +9,7 @@ description: >-
 
 # Audit DNS Migration
 
-Verify DNS integrity before and after migrating authoritative nameservers using the passive, read-only `middle-network` MCP server (`https://mcp.middle.network/`).
+Verify DNS integrity before and after migrating authoritative nameservers using the read-only `middle-network` MCP server (`https://mcp.middle.network/`).
 
 ## Inputs to Confirm
 
@@ -30,7 +30,7 @@ Verify DNS integrity before and after migrating authoritative nameservers using 
 
 When the user says they have updated nameservers or changed a record:
 
-1. Call `list_probes` (0 units) to discover available multi-cloud probe IDs (supports optional `providers` such as `["azure"]` or `["gcp"]` and `features` such as `["ipv6"]`) if the user cares about specific geographies or clouds.
+1. Call `list_probes` (0 units) to discover available global probe IDs (canonical `<iso2>-<city>` IDs such as `au-sydney` or `gb-london`, country codes, `@EU`/`@NA`/`@OC` continents, and optional `features` such as `["ipv6"]`) if the user cares about specific geographies.
 2. Run `dns_propagation` (`{ "domain": "<domain>", "type": "<NS|A|MX|TXT>" }`) to see which worldwide resolvers have picked up the change.
 3. Run `dns_auth_vs_cache` (`{ "domain": "<domain>", "type": "<record_type>" }`) to confirm whether mismatches are simply stale recursive TTLs versus authoritative drift.
 

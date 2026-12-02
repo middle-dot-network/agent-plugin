@@ -1,8 +1,8 @@
 {
   "name": "middle-network",
   "displayName": "middle.network",
-  "version": "1.1.1",
-  "description": "48 passive, read-only DNS, email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DNSBL, DMARC/TLS-RPT reports), WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, SSL/TLS, robots.txt, and network decoder tools via https://mcp.middle.network/ plus 7 diagnostic skills.",
+  "version": "1.2.0",
+  "description": "80 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools via https://mcp.middle.network/ plus 7 diagnostic skills.",
   "logo": "./assets/logo.svg",
   "category": "Developer Tools",
   "author": {
