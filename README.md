@@ -5,7 +5,7 @@
 [![Validate](https://github.com/middle-dot-network/agent-plugin/actions/workflows/validate.yml/badge.svg)](https://github.com/middle-dot-network/agent-plugin/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE.md)
 
-Official multi-platform agent plugin and portable **Agent Skills** (`agentskills.io`) bundle for **[middle.network](https://middle.network/)** - connecting **Claude Code**, **Google Antigravity**, **Gemini CLI**, **Cursor**, **ChatGPT**, **Codex**, and any MCP-compatible coding agent to **80 read-only DNS, email authentication, HTTP/TLS, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools** over Streamable HTTP (`https://mcp.middle.network/` for API keys and `https://mcp.middle.network/oauth/mcp` for OAuth 2.1).
+Official multi-platform agent plugin and portable **Agent Skills** (`agentskills.io`) bundle for **[middle.network](https://middle.network/)** - connecting **Claude Code**, **Google Antigravity**, **Gemini CLI**, **Cursor**, **ChatGPT**, **Codex**, and any MCP-compatible coding agent to **83 read-only DNS, email authentication, HTTP/TLS & Post-Quantum Cryptography (PQC) readiness, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools** over Streamable HTTP (`https://mcp.middle.network/` for API keys and `https://mcp.middle.network/oauth/mcp` for OAuth 2.1).
 
 - **Remote MCP Endpoint (API Key):** `https://mcp.middle.network/` (zero local runtime or Docker needed)
 - **Remote MCP Endpoint (OAuth 2.1 + PKCE):** `https://mcp.middle.network/oauth/mcp` (ChatGPT, Codex, Claude.ai Connectors)
@@ -16,28 +16,32 @@ Official multi-platform agent plugin and portable **Agent Skills** (`agentskills
 ## What Is Included
 
 ### 1. Remote MCP Server (`https://mcp.middle.network/` & `/oauth/mcp`)
-Pre-configured for every platform (`mcp.json`, `.mcp.json`, `mcp_config.json`, `gemini-extension.json`) with all 80 read-only tools (`readOnlyHint: true`, `destructiveHint: false`):
+Pre-configured for every platform (`mcp.json`, `.mcp.json`, `mcp_config.json`, `gemini-extension.json`) with all 83 read-only tools (`readOnlyHint: true`, `destructiveHint: false`):
 - **All-In-One Audits:** `health_check` (0-100 domain health score + shareable report), `domain_report`
-- **DNS & Propagation (with RFC 8914 Extended DNS Errors):** `dns_lookup`, `dns_record`, `dns_propagation`, `reverse_dns`, `dnssec`, `dns_health`, `dns_auth_vs_cache`, `dns_speed`, `subdomains`, `zone_precheck`, `zone_format` (BIND & Azure DNS text/file)
+- **DNS, Blocklists & Propagation (with RFC 8914 Extended DNS Errors):** `dns_lookup`, `dns_record`, `dns_propagation`, `reverse_dns`, `dnssec`, `dns_health`, `dns_blocklists` (100+ filter & threat blocklists), `dns_auth_vs_cache`, `dns_speed`, `subdomains` (live discovery + dangling CNAME takeover checks), `zone_precheck`, `zone_format` (BIND & Azure DNS text/file)
 - **Email Auth, Mail Servers & Reports:** `mx`, `spf`, `dkim`, `dmarc`, `bimi`, `mta_sts`, `tls_rpt`, `dane`, `smtp`, `blacklist` (DNSBL/RBL), `email_headers`, `bulk_sender`, `email_score`, `email_generators`, `dmarc_reports` (`.xml`/`.gz`/`.zip`), `tls_rpt_reports` (`.json`/`.json.gz`/`.gz`/`.zip`)
-- **Website, HTTP, Security & Bot Verification:** `http`, `redirects`, `bulk_redirects`, `security_headers`, `hostile_check`, `is_it_down`, `geoblock`, `web_speed`, `protocols`, `tech_detect`, `web_bot_auth`, `bot_operator`, `user_agent`, `crawler_files`, `robots_builder`, `sitemap`, `meta_links`
-- **SSL/TLS & Fingerprints:** `tls`, `ct_logs`, `cert_decoder` (X.509/PEM/CSR), `ja4` (JA4/JA4+)
+- **Website, HTTP, Security & Bot Verification:** `http`, `redirects`, `bulk_redirects`, `security_headers`, `hostile_check`, `is_it_down`, `geoblock` (regional WAF/geo-rules with method, redirect, language, IPv4/IPv6 & UA presets), `web_speed` (global/regional timings + asset audit), `protocols`, `tech_detect`, `web_bot_auth`, `bot_operator`, `user_agent`, `crawler_files`, `robots_builder`, `sitemap`, `meta_links`, `favicon` (Google Search icon eligibility & crawlability)
+- **SSL/TLS, Post-Quantum Cryptography (PQC) & Fingerprints:** `tls`, `pqc_readiness` (TLS 1.3 ML-KEM groups, ~1.5 KB ClientHello tolerance, MX STARTTLS & CycloneDX 1.6 CBOM), `ct_logs`, `cert_decoder` (X.509/PEM/CSR), `ja4` (JA4/JA4+)
 - **Global Network Probes & Connectivity:** `ping`, `tcp_ping`, `traceroute`, `tcp_traceroute`, `mtr`, `port_check`, `port_scan`, `mtu`
 - **BGP/ASN, WHOIS/RDAP & GeoIP:** `asn` (BGP/RPKI/IXP), `whois`, `whois_ip`, `domain_age`, `domain_available`, `geoip`, `reverse_ip`, `bulk_ip`, `my_ip`
 - **Calculators & Decoders:** `subnet` (CIDR), `ip_convert`, `punycode` (IDN), `mac_vendor` (IEEE OUI), `mac_ipv6` (EUI-64), `encoders` (Base64/URL/Hex/JWT), `time_convert`
 - **Meta & Discovery Tools (0 units):** `list_probes` (global probe locations using canonical `<iso2>-<city>` IDs, country/continent shortcuts, and `features` filter), `verify_api_key`, `get_shared_report`, `get_domain_drift`, `get_asn_parts`, `get_service_status`
 
-### 2. Seven Portable Agent Skills (`skills/*/SKILL.md`)
+### 2. Eleven Portable Agent Skills (`skills/*/SKILL.md`)
 
 | Skill | Purpose | Key Tools Used |
 | :--- | :--- | :--- |
-| [`diagnose-email-deliverability`](./skills/diagnose-email-deliverability/SKILL.md) | Audit why mail lands in spam or fails auth, and generate prioritized copy-paste DNS fixes | `email_score`, `spf`, `dkim`, `dmarc`, `mx`, `mta_sts`, `tls_rpt`, `tls_rpt_reports`, `bimi`, `blacklist`, `bulk_sender`, `email_generators` |
-| [`audit-dns-migration`](./skills/audit-dns-migration/SKILL.md) | Pre-cutover DNS, DNSSEC safety check, new nameserver diff, BIND/Azure zone lint, and global propagation check | `dns_lookup`, `dns_health`, `dnssec`, `zone_precheck`, `zone_format`, `list_probes`, `dns_propagation`, `dns_auth_vs_cache` |
-| [`troubleshoot-global-dns`](./skills/troubleshoot-global-dns/SKILL.md) | Diagnose regional DNS outages, Geo-DNS/CDN routing splits, slow resolvers, RFC 8914 EDE filtering, and HTTP geoblocking across global probes | `list_probes`, `dns_propagation`, `dns_auth_vs_cache`, `dns_speed`, `dns_health`, `dnssec`, `geoblock`, `is_it_down`, `geoip`, `asn` |
+| [`diagnose-email-deliverability`](./skills/diagnose-email-deliverability/SKILL.md) | Audit why mail lands in spam or fails auth, and generate prioritized copy-paste DNS fixes | `email_score`, `spf`, `dkim`, `dmarc`, `mx`, `mta_sts`, `tls_rpt`, `tls_rpt_reports`, `bimi`, `blacklist`, `dns_blocklists`, `bulk_sender`, `email_generators` |
+| [`audit-dns-migration`](./skills/audit-dns-migration/SKILL.md) | Pre-cutover DNS, DNSSEC safety check, new nameserver diff, BIND/Azure zone lint, and global propagation check | `dns_lookup`, `dns_health`, `dnssec`, `zone_precheck`, `zone_format`, `subdomains`, `list_probes`, `dns_propagation`, `dns_auth_vs_cache` |
+| [`troubleshoot-global-dns`](./skills/troubleshoot-global-dns/SKILL.md) | Diagnose regional DNS outages, Geo-DNS/CDN routing splits, slow resolvers, RFC 8914 EDE filtering, DNS blocklists, regional speed, and HTTP geoblocking | `list_probes`, `dns_propagation`, `dns_auth_vs_cache`, `dns_speed`, `dns_health`, `dnssec`, `dns_blocklists`, `geoblock`, `web_speed`, `is_it_down`, `geoip`, `asn` |
 | [`dmarc-report-triage`](./skills/dmarc-report-triage/SKILL.md) | Parse DMARC RUA (`.xml`/`.gz`/`.zip`) and SMTP TLS-RPT (`.json`/`.gz`/`.zip`) reports and enrich failing IPs with ASN, rDNS, WHOIS, and DNSBL checks | `dmarc_reports`, `tls_rpt_reports`, `dmarc`, `spf`, `dkim`, `bulk_ip`, `asn`, `reverse_dns`, `whois_ip`, `blacklist` |
 | [`triage-email-headers`](./skills/triage-email-headers/SKILL.md) | Trace raw email `Received` hops and delays, verify SPF/DKIM/DMARC/ARC results, and enrich originating IPs to detect spoofing | `email_headers`, `spf`, `dkim`, `dmarc`, `asn`, `whois_ip`, `geoip`, `reverse_dns`, `blacklist`, `time_convert` |
-| [`domain-due-diligence`](./skills/domain-due-diligence/SKILL.md) | Passive vendor/domain vetting, look-alike/phishing checks, and IP/User-Agent/JA4/PEM log triage | `whois`, `domain_age`, `punycode`, `ct_logs`, `subdomains`, `asn`, `whois_ip`, `geoip`, `blacklist`, `ja4`, `cert_decoder` |
-| [`audit-robots-and-crawlers`](./skills/audit-robots-and-crawlers/SKILL.md) | Build, lint, and test `robots.txt` policies against search and AI crawlers (RFC 9309), inspect live crawler files, and verify bot UAs/IPs/Web Bot Auth | `robots_builder`, `crawler_files`, `user_agent`, `bot_operator`, `web_bot_auth`, `reverse_dns`, `asn`, `whois_ip` |
+| [`domain-due-diligence`](./skills/domain-due-diligence/SKILL.md) | Passive vendor/domain vetting, look-alike/phishing checks, 100+ DNS blocklist screening, and IP/User-Agent/JA4/PEM log triage | `whois`, `domain_age`, `punycode`, `ct_logs`, `subdomains`, `asn`, `whois_ip`, `geoip`, `blacklist`, `dns_blocklists`, `ja4`, `cert_decoder` |
+| [`audit-robots-and-crawlers`](./skills/audit-robots-and-crawlers/SKILL.md) | Build, lint, and test `robots.txt` policies (RFC 9309), inspect live crawler files and Google Search favicon crawlability, and verify bot UAs/IPs/Web Bot Auth | `robots_builder`, `crawler_files`, `favicon`, `user_agent`, `bot_operator`, `web_bot_auth`, `reverse_dns`, `asn`, `whois_ip` |
+| [`audit-subdomains-and-takeovers`](./skills/audit-subdomains-and-takeovers/SKILL.md) | DevSecOps subdomain inventory, shadow IT discovery, dangling CNAME takeover triage, and CI/CD teardown DNS hygiene | `subdomains`, `ct_logs`, `dns_lookup`, `dns_blocklists`, `http`, `tls`, `hostile_check`, `asn`, `whois` |
+| [`pqc-launch-readiness`](./skills/pqc-launch-readiness/SKILL.md) | Pre-launch Post-Quantum Cryptography (PQC) gate: TLS 1.3 ML-KEM negotiation, ~1.5 KB ClientHello tolerance, IPv6/HTTP3 parity, MX STARTTLS, and CycloneDX 1.6 CBOM | `pqc_readiness`, `tls`, `protocols`, `dane`, `mta_sts`, `dnssec`, `list_probes` |
+| [`new-domain-launch-readiness`](./skills/new-domain-launch-readiness/SKILL.md) | Go/No-Go launch readiness audit for newly provisioned or acquired domains across DNS, email auth, TLS/PQC, security headers, SEO/favicon hygiene, speed, and blocklists | `health_check`, `whois`, `dns_health`, `dnssec`, `dns_blocklists`, `email_score`, `tls`, `pqc_readiness`, `security_headers`, `redirects`, `crawler_files`, `favicon`, `meta_links`, `sitemap`, `web_speed`, `get_domain_drift` |
+| [`ci-cd-release-verification`](./skills/ci-cd-release-verification/SKILL.md) | Automated post-deploy CI/CD release verification, drift diffs, global uptime/TTFB regression gates, redirect matrices, and DevSecOps security checks | `health_check`, `get_domain_drift`, `is_it_down`, `web_speed`, `geoblock`, `redirects`, `bulk_redirects`, `security_headers`, `tls`, `pqc_readiness`, `hostile_check`, `dns_blocklists`, `crawler_files`, `favicon`, `port_check`, `list_probes` |
 
 ## Installation
 
@@ -88,7 +92,7 @@ node scripts/build-openai-zip.mjs
 
 ### Portable Agent Skills Only (`npx skills` for Codex, Cursor, Copilot, Claude Code, Antigravity)
 
-Install just the 7 `SKILL.md` runbooks into any `agentskills.io`-compatible agent:
+Install just the 11 `SKILL.md` runbooks into any `agentskills.io`-compatible agent:
 
 ```bash
 npx skills add middle-dot-network/agent-plugin
@@ -128,7 +132,11 @@ npx skills add middle-dot-network/agent-plugin
     ├── dmarc-report-triage/SKILL.md
     ├── triage-email-headers/SKILL.md
     ├── domain-due-diligence/SKILL.md
-    └── audit-robots-and-crawlers/SKILL.md
+    ├── audit-robots-and-crawlers/SKILL.md
+    ├── audit-subdomains-and-takeovers/SKILL.md
+    ├── pqc-launch-readiness/SKILL.md
+    ├── new-domain-launch-readiness/SKILL.md
+    └── ci-cd-release-verification/SKILL.md
 ```
 
 ## Privacy & Terms

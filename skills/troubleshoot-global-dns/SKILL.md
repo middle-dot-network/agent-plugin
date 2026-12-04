@@ -27,11 +27,13 @@ Investigate regional reachability complaints, Geo-DNS split answers, DNS latency
 3. **Separate authoritative faults from stale recursive caches:**
    - Run `dns_auth_vs_cache` (`{ "domain": "<domain>", "type": "<type>", "regions": [...] }`) to compare authoritative nameserver answers directly against cached public resolvers.
    - Run `dns_health` (`{ "domain": "<domain>" }`) and `dnssec` (`{ "domain": "<domain>" }`) to check for lame delegations, SOA serial drift across nameservers, or broken DNSSEC chains causing `SERVFAIL`.
-4. **Measure regional DNS latency and inspect resolved endpoints:**
+4. **Check DNS filter blocklists, regional DNS latency & resolved endpoints:**
+   - If resolvers return `NXDOMAIN`, `0.0.0.0`, or RFC 8914 EDE `Filtered`/`Blocked`, run `dns_blocklists` (`{ "domain": "<domain>" }`) to check whether the domain or a CNAME target appears on 100+ DNS filter and threat blocklists (AdGuard, Pi-hole, HaGeZi, OISD, URLHaus, Phishing Army, etc.).
    - If the user reports regional slowness, run `dns_speed` (`{ "domain": "<domain>", "regions": [...] }`) to compare cached vs uncached resolver latency worldwide.
    - For unexpected regional IPs returned by `dns_propagation`, run `geoip` and `asn` to verify whether traffic is landing on the intended CDN/origin region or a sinkhole/blockpage ASN.
-5. **Check HTTP-level geoblocking or regional outages (if DNS is clean):**
-   - If global DNS resolves cleanly everywhere and the user suspects **HTTP-level country geoblocking, WAF geo-rules, or regional firewalling**, run `geoblock`, `is_it_down`, or `http` across the affected and control `regions` to compare HTTP status codes, headers, and response timing directly.
+5. **Check HTTP-level geoblocking, regional speed, or outages (if DNS is clean):**
+   - If global DNS resolves cleanly everywhere and the user suspects **HTTP-level country geoblocking, WAF geo-rules, or regional firewalling**, run `geoblock` (supports `method`, `followRedirects`, `acceptLanguage: "local"`, `ipVersion: "ipv4"|"ipv6"`, and `ua` presets), `is_it_down`, or `http` across the affected and control `regions` to compare HTTP status codes, headers, and response behavior directly.
+   - If the user reports regional website slowness rather than hard blocks, run `web_speed` (`{ "url": "<url>", "regions": [...] }`) to compare DNS, TCP, TLS, TTFB, and CDN cache headers across global probes.
 
 ## Output Format
 
