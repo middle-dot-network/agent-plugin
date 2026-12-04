@@ -3,9 +3,9 @@ name: audit-robots-and-crawlers
 description: >-
   Build, lint, and test robots.txt policies against major search engines, AI
   search bots, and AI training crawlers using RFC 9309 longest-match rules,
-  inspect live crawler files (robots.txt, sitemap, llms.txt), flag
-  public-disclosure security footguns, and verify bot User-Agents, crawler IPs,
-  or RFC 9421 Web Bot Auth signatures.
+  inspect live crawler files (robots.txt, sitemap, llms.txt) and Google Search
+  favicon crawlability, flag public-disclosure security footguns, and verify bot
+  User-Agents, crawler IPs, or RFC 9421 Web Bot Auth signatures.
 ---
 
 # Audit robots.txt & Crawler Policies
@@ -21,8 +21,9 @@ Design, validate, and test `robots.txt` directives, inspect live crawler files, 
 
 ## Audit & Verification Workflow
 
-1. **Fetch live crawler files (if a live site URL/domain is supplied):**
-   - Call `crawler_files` (`{ "target": "<domain_or_url>" }`) to inspect the live `robots.txt`, XML sitemap links, and `llms.txt` published by the site.
+1. **Fetch live crawler files & favicon crawlability (if a live site URL/domain is supplied):**
+   - Call `crawler_files` (`{ "domain": "<domain>" }`) to inspect the live `robots.txt`, XML sitemap links, and `llms.txt` published by the site.
+   - Call `favicon` (`{ "url": "<url>" }`) to check whether `<link rel="icon">`, `apple-touch-icon`, Web App Manifest icons, and `/favicon.ico` meet Google Search eligibility (48px multiples or square SVG) and are not blocked from `Googlebot` or `Googlebot-Image` by `robots.txt` rules (such as `Disallow: /assets/`).
 2. **Lint and test `robots.txt` rules offline:**
    - Call `robots_builder` with `{ "text": "<robots_txt>", "domain": "<domain>", "testUrls": [...], "bots": [...] }`.
    - Inspect syntax errors (missing colons, directives before `User-agent`, invalid `Sitemap` URLs, unrecognised directives), `Crawl-delay` notes, public-disclosure warnings (such as listing sensitive `/admin`, `/staging`, `/backup`, or `/.env` paths in `Disallow`), and the per-bot RFC 9309 longest-match allow/disallow matrix.

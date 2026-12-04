@@ -19,7 +19,7 @@ Verify DNS integrity before and after migrating authoritative nameservers using 
 
 ## Pre-Migration Workflow
 
-1. **Snapshot live records:** Run `dns_lookup` (`{ "domain": "<domain>" }`) to capture all current `A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, and `CAA` records, noting any RFC 8914 Extended DNS Errors (EDE) returned by resolvers.
+1. **Snapshot live records & subdomains:** Run `dns_lookup` (`{ "domain": "<domain>" }`) to capture all current `A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, and `CAA` records (noting any RFC 8914 Extended DNS Errors), and run `subdomains` (`{ "domain": "<domain>" }`) so critical subdomains (API, mail, CDN, SaaS CNAMEs) are not missed during zone transfer.
 2. **Audit current nameservers:** Run `dns_health` (`{ "domain": "<domain>" }`) to detect lame delegations, mismatched SOA serials, RFC 8914 EDE faults, or glue issues.
 3. **Check DNSSEC cutover risk:** Run `dnssec` (`{ "domain": "<domain>" }`).
    - **Critical safety check:** If DNSSEC is currently enabled (`DS` records present at the parent registry), warn the user explicitly! Changing nameservers without either coordinating DNSSEC keys/DS records or disabling DNSSEC first (and waiting for DS TTL expiry) will cause a total DNS outage.
@@ -33,6 +33,7 @@ When the user says they have updated nameservers or changed a record:
 1. Call `list_probes` (0 units) to discover available global probe IDs (canonical `<iso2>-<city>` IDs such as `au-sydney` or `gb-london`, country codes, `@EU`/`@NA`/`@OC` continents, and optional `features` such as `["ipv6"]`) if the user cares about specific geographies.
 2. Run `dns_propagation` (`{ "domain": "<domain>", "type": "<NS|A|MX|TXT>" }`) to see which worldwide resolvers have picked up the change.
 3. Run `dns_auth_vs_cache` (`{ "domain": "<domain>", "type": "<record_type>" }`) to confirm whether mismatches are simply stale recursive TTLs versus authoritative drift.
+4. For web-facing cutovers, follow up with `is_it_down` and `web_speed` across key `regions` (and `pqc_readiness` if migrating CDN/edge TLS) to verify regional reachability and latency after delegation updates.
 
 ## Output Format
 

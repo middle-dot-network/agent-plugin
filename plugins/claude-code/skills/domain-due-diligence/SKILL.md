@@ -26,7 +26,8 @@ When given a domain (for example `example.com`):
    - `subdomains` (`{ "domain": "<domain>" }`) - enumerate known live subdomains and flag potential dangling `CNAME` targets.
 3. **Certificate & Reputation Context:**
    - `ct_logs` (`{ "domain": "<domain>" }`) - review issued SSL/TLS certificates, CAs, and unexpected wildcard or subdomain certs.
-   - `blacklist` (`{ "target": "<domain>" }`) - verify whether the domain appears on spam/abuse blocklists.
+   - `dns_blocklists` (`{ "domain": "<domain>" }`) - screen the domain and its CNAME chain against 100+ threat, malware, phishing, ad/tracker, and risk DNS blocklists.
+   - `blacklist` (`{ "target": "<domain>" }`) - verify whether the domain or its mail/web IPs appear on spam/abuse RBLs.
 
 ## Workflow B: IP Address or Log Artifact Triage
 

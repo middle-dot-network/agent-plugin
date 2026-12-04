@@ -32,8 +32,10 @@ Call these `middle-network` MCP tools in parallel where independent:
    - `tls_rpt` (`{ "domain": "<domain>" }`) - verify `_smtp._tls` reporting TXT record. If the user also attaches an SMTP TLS-RPT report (`.json`, `.json.gz`, `.gz`, or `.zip`), run `tls_rpt_reports` to inspect TLS session pass/fail totals and MTA-STS/DANE failure codes.
    - `bimi` (`{ "domain": "<domain>" }`) - check `default._bimi` SVG Tiny PS logo and VMC/CMC mark certificate if applicable.
 4. **Reputation & provider rules:**
-   - `blacklist` (`{ "target": "<domain>" }`) - and run again for any sending IP provided by the user.
+   - `blacklist` (`{ "target": "<domain>" }`) - check email spam RBLs/DNSBLs, and run again for any sending IP provided by the user.
+   - `dns_blocklists` (`{ "domain": "<domain>" }`) - check the domain and its CNAME targets against 100+ DNS filter and threat blocklists (catches domains blocked by corporate/ISP DNS filters even when mail RBLs look clean).
    - `bulk_sender` (`{ "domain": "<domain>" }`) - check Gmail, Yahoo, and Outlook bulk sender compliance.
+   - Optional future-proofing: run `pqc_readiness` (`{ "domain": "<domain>", "includeMail": true }`) if the user wants to check post-quantum TLS readiness on their primary MX `STARTTLS` servers.
 5. **Generate ready-to-paste fixes:**
    - Whenever SPF, DMARC, BIMI, MTA-STS, or TLS-RPT is missing or broken, call `email_generators` to produce syntactically valid DNS TXT records tailored to the findings.
 

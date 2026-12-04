@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "middle-network",
-  "version": "1.2.1",
-  "description": "80 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools plus 7 diagnostic skills.",
+  "version": "1.3.0",
+  "description": "83 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS/PQC, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools plus 11 diagnostic and DevSecOps skills.",
   "author": {
     "name": "Middle Enterprises Pty Ltd",
     "email": "hello@middle.network",
@@ -34,22 +34,24 @@
     "ja4",
     "robots-txt",
     "email-deliverability",
+    "pqc",
+    "devsecops",
     "network-tools"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "middle.network",
-        "shortDescription": "DNS, email, web, TLS & BGP",
-        "longDescription": "Connect ChatGPT and Codex to 80 read-only network, website, email, and domain diagnostic tools via middle.network alongside 7 runbook skills. Run all-in-one Domain Health Checks, audit email deliverability (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DANE, live SMTP STARTTLS, MX, DNSBL blacklists, bulk sender rules, email headers, and offline DMARC RUA and SMTP TLS-RPT reports), troubleshoot global DNS outages, Geo-DNS routing, RFC 8914 Extended DNS Errors, DNSSEC chains, BIND/Azure zone files, and worldwide propagation, inspect live websites and TLS (HTTP/2, HTTP/3, redirects, security headers, SSL certificates, geoblocking, uptime, speed, tech stack, crawler files, RFC 9421 Web Bot Auth, and verified bot operators), run global network diagnostics (ping, TCP ping, traceroute, MTR, port checks, path MTU), perform domain and IP due diligence (WHOIS/RDAP, domain age, Certificate Transparency logs, subdomains, BGP/ASN, RPKI, GeoIP, reverse DNS), and test robots.txt rules or decode X.509 certificates, JA4 fingerprints, CIDRs, and network artifacts. Built for developers, DevOps, SREs, MSPs, and security engineers. All tools are read-only and non-destructive; they never modify DNS zones, change server configs, or send emails.",
+        "shortDescription": "DNS, email, web, TLS & PQC",
+        "longDescription": "Connect ChatGPT and Codex to 83 read-only network, website, email, and domain diagnostic tools via middle.network alongside 11 runbook skills for IT, DevOps, DevSecOps, and CI/CD pipelines. Run all-in-one Domain Health Checks, audit Post-Quantum Cryptography (PQC) readiness (TLS 1.3 ML-KEM, ~1.5 KB ClientHello tolerance, MX STARTTLS, CycloneDX 1.6 CBOM), check 100+ DNS filter and threat blocklists, discover subdomains and dangling CNAME takeovers, audit email deliverability (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DANE, live SMTP STARTTLS, MX, DNSBL blacklists, bulk sender rules, email headers, and offline DMARC RUA and SMTP TLS-RPT reports), troubleshoot global DNS outages, Geo-DNS routing, RFC 8914 Extended DNS Errors, DNSSEC chains, BIND/Azure zone files, and worldwide propagation, inspect live websites and TLS (HTTP/2, HTTP/3, redirects, security headers, SSL certificates, geoblocking, uptime, global speed and asset weight, Favicon in Search, tech stack, crawler files, RFC 9421 Web Bot Auth, and verified bot operators), run global network diagnostics (ping, TCP ping, traceroute, MTR, port checks, path MTU), perform domain and IP due diligence (WHOIS/RDAP, domain age, Certificate Transparency logs, BGP/ASN, RPKI, GeoIP, reverse DNS), and test robots.txt rules or decode X.509 certificates, JA4 fingerprints, CIDRs, and network artifacts. Built for developers, DevOps, DevSecOps, SREs, MSPs, and security engineers. All tools are read-only and non-destructive; they never modify DNS zones, change server configs, or send emails.",
         "developerName": "Middle Enterprises Pty Ltd",
         "category": "Developer Tools",
         "capabilities": [
-          "DNS, EDE & DNSSEC diagnostics",
+          "DNS, EDE, blocklists & DNSSEC",
           "Email deliverability & reports",
-          "HTTP, TLS, geoblock & bot auth",
-          "Global ping, traceroute & BGP",
-          "WHOIS, RDAP, SSL & decoders"
+          "HTTP, TLS, PQC CBOM & geoblock",
+          "Subdomain, CI/CD & launch gates",
+          "Global ping, BGP, WHOIS & decoders"
         ],
         "websiteURL": "https://middle.network/",
         "supportURL": "https://middle.network/developers/mcp/",
@@ -118,7 +120,7 @@
         "commerce_description": "This plugin provides read-only network and domain diagnostics and does not sell products or process payments inside ChatGPT or Codex."
       },
       "publication": {
-        "release_notes": "v1.2.1 maintenance release aligning contact metadata, icon dimensions, and cross-platform manifests for all 80 read-only middle.network MCP tools (DNS, email auth, HTTP/TLS, geoblock, Domain Health Check, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoders) over OAuth 2.1 alongside 7 diagnostic skills."
+        "release_notes": "v1.3.0 release expanding coverage to all 83 read-only middle.network MCP tools (adding Post-Quantum Cryptography readiness and CycloneDX 1.6 CBOM, 100+ DNS filter blocklists, Favicon in Search, global Website Speed timings, and enriched Geoblock HTTP options) alongside 11 diagnostic and DevOps/DevSecOps/CI-CD skills (new subdomain takeover audit, PQC pre-launch readiness, new domain launch readiness, and CI/CD release verification runbooks)."
       }
     }
   }
