@@ -15,7 +15,7 @@ Verify DNS integrity before and after migrating authoritative nameservers using 
 
 - **Domain** (required), for example `example.com`.
 - **Proposed new nameservers** (optional for pre-cutover), for example `ns1.newhost.com,ns2.newhost.com`.
-- **BIND or Azure DNS zone file** (optional) if the user wants to lint and format an exported zone before import (raw text or base64 `.zone`/`.txt`/`.db`/`.dns`/`.bind`/`.gz`/`.zip`).
+- **BIND or Azure DNS zone file** (optional) if the user wants to verify every subdomain, DKIM selector, DMARC, SRV, and custom record via `zone_precheck` (`expected`, `current`, or `target` state) or lint/format via `zone_format` (raw `text` or base64 `file` for `.zone`/`.txt`/`.db`/`.dns`/`.bind`/`.gz`/`.zip`).
 
 ## Pre-Migration Workflow
 
@@ -23,7 +23,7 @@ Verify DNS integrity before and after migrating authoritative nameservers using 
 2. **Audit current nameservers:** Run `dns_health` (`{ "domain": "<domain>" }`) to detect lame delegations, mismatched SOA serials, RFC 8914 EDE faults, or glue issues.
 3. **Check DNSSEC cutover risk:** Run `dnssec` (`{ "domain": "<domain>" }`).
    - **Critical safety check:** If DNSSEC is currently enabled (`DS` records present at the parent registry), warn the user explicitly! Changing nameservers without either coordinating DNSSEC keys/DS records or disabling DNSSEC first (and waiting for DS TTL expiry) will cause a total DNS outage.
-4. **Compare against new nameservers (if supplied):** Run `zone_precheck` (`{ "domain": "<domain>", "ns": "<proposed_ns_list>" }`) to diff every record between current live DNS and the proposed new nameservers.
+4. **Compare against new or current nameservers:** Run `zone_precheck` (`{ "domain": "<domain>", "ns": "<proposed_ns_list>" }`). When the user provides a BIND or Azure DNS zone file, pass `text` (or base64 `file` + `filename`) with `zoneRole`: `"expected"` (servers must match file), `"current"` (export checked for live drift + migration parity), or `"target"` (preview live changes + verify staging on new NS). `zone_precheck` also verifies DNSSEC `DS`/`DNSKEY` cutover safety on proposed nameservers.
 5. **Lint exported zone file (if supplied):** Run `zone_format` (accepts raw `text` or base64 `file` for BIND and Azure DNS zones) to check syntax, SOA timers, missing trailing dots, duplicate SPF records, and formatting.
 
 ## Post-Migration Verification Workflow
