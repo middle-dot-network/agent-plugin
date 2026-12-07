@@ -31,7 +31,7 @@ Verify live production or staging releases from outside your cloud network after
    - Call `list_probes` (0 units) to pick canonical `<iso2>-<city>` IDs, country codes, or continent selectors.
 2. **Global availability, speed & regional access (every web/API deploy):**
    - `is_it_down` (`{ "url": "<url>", "regions": [...] }`) - confirm HTTP 2xx/3xx consensus worldwide with zero regional outages.
-   - `web_speed` (`{ "url": "<url>", "regions": [...], "includeAssets": true }`) - check DNS/TCP/TLS/TTFB timings, CDN cache headers, compression, and heavy asset regressions.
+   - `web_speed` (`{ "url": "<url>", "regions": [...], "includeAssets": true, "ipVersion": "auto" }`) - check DNS/TCP/TLS/TTFB timings, CDN cache headers, compression, and heavy asset regressions (pass `ipVersion: "ipv4"` or `"ipv6"` to isolate address-family issues; `http` also supports `ipVersion`).
    - If the deployment touches WAF, CDN geo-rules, or IPv6 routing, run `geoblock` (`{ "url": "<url>", "regions": [...], "ipVersion": "auto" }`) to ensure legitimate regions are not seeing unexpected 403/451/WAF challenges.
 3. **Security, TLS & PQC regression gates (every production or edge change):**
    - `security_headers` (`{ "url": "<url>" }`) - verify HSTS, CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and COOP/COEP did not regress.
@@ -41,8 +41,8 @@ Verify live production or staging releases from outside your cloud network after
    - `redirects` (`{ "url": "<url>" }`) or `bulk_redirects` (`{ "text": "<urls_or_pairs>", "canonicalVariants": true }`) - catch redirect loops, 302s where 301/308 was expected, or broken canonical paths.
    - `crawler_files` (`{ "domain": "<domain>" }`) and `favicon` (`{ "url": "<url>" }`) - verify a deploy did not accidentally ship `Disallow: /` or break favicon/asset crawlability.
 5. **Perimeter & drift verification (infra changes or full release):**
-   - If firewall or ingress ports changed, run `port_check` (`{ "target": "<domain>", "ports": "80,443" }`) to verify expected ports are open and unintended admin/DB ports stay closed.
-   - Run `health_check` (`{ "domain": "<domain>" }`) on major releases, then call `get_domain_drift` (`{ "domain": "<domain>", "tool": "health-check" }`, 0 units) to diff the new release against the previous known-good snapshot and flag any `worse` regressions.
+   - If firewall or ingress ports changed, run `port_check` (`{ "target": "<domain>", "ports": "80,443", "ipVersion": "auto" }`) to verify expected ports are open and unintended admin/DB ports stay closed (also supports `ipv4`/`ipv6`).
+   - Run `health_check` (`{ "domain": "<domain>" }`) on major releases (versioned v2.0.0 0-to-100 rubric, defaults to nearest 3 probes), then call `get_domain_drift` (`{ "domain": "<domain>", "tool": "health-check" }`, 0 units) to diff the new release against the previous known-good snapshot and flag any `worse` regressions.
 
 ## Pipeline Gate Criteria & Output Format
 

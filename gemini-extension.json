@@ -1,6 +1,6 @@
 {
   "name": "middle-network",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "84 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS/PQC, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools via https://mcp.middle.network/ plus 11 diagnostic and DevSecOps skills.",
   "contextFileName": "GEMINI.md",
   "settings": [
