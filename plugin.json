@@ -120,7 +120,7 @@
         "commerce_description": "This plugin provides read-only network and domain diagnostics and does not sell products or process payments inside ChatGPT or Codex."
       },
       "publication": {
-        "release_notes": "v1.4.0 release syncing all 84 read-only middle.network MCP tools (adding RFC 9116 security.txt decoding/building via security_txt and upgrading zone_precheck with BIND/Azure zone file uploads across expected, current, and target states plus automatic DNSSEC DS/DNSKEY cutover safety checks) alongside 11 diagnostic and DevOps/DevSecOps/CI-CD skills."
+        "release_notes": "v1.4.1 release syncing all 84 read-only middle.network MCP tools (IPv4/IPv6 ipVersion controls across global web and network probes, ML-KEM post-quantum TLS diagnostics, continuously updated CT index, RFC 9421 Web Bot Auth, RFC 9116 security.txt decoding/building, and zone_precheck BIND/Azure zone file modes) alongside 11 diagnostic and DevOps/DevSecOps/CI-CD skills."
       }
     }
   }

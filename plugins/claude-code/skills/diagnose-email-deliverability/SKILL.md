@@ -37,7 +37,7 @@ Call these `middle-network` MCP tools in parallel where independent:
    - `bulk_sender` (`{ "domain": "<domain>" }`) - check Gmail, Yahoo, and Outlook bulk sender compliance.
    - Optional future-proofing: run `pqc_readiness` (`{ "domain": "<domain>", "includeMail": true }`) if the user wants to check post-quantum TLS readiness on their primary MX `STARTTLS` servers.
 5. **Generate ready-to-paste fixes:**
-   - Whenever SPF, DMARC, BIMI, MTA-STS, or TLS-RPT is missing or broken, call `email_generators` to produce syntactically valid DNS TXT records tailored to the findings.
+   - Whenever SPF, DMARC, DKIM, BIMI, or MTA-STS is missing or broken, call `email_generators` to produce syntactically valid DNS TXT records tailored to the findings (for missing TLS-RPT, draft the `_smtp._tls` TXT record directly as `v=TLSRPTv1; rua=mailto:tls-rpt@<domain>`).
 
 ## Output Format
 
