@@ -10,13 +10,20 @@ Connect Claude Code to the hosted **[middle.network](https://middle.network/)** 
 
 ## Setup
 
-Install directly from GitHub in Claude Code:
+Install directly from GitHub in your terminal (bash, zsh, or PowerShell):
 
-```text
-/plugin install middle-network --marketplace middle-dot-network/agent-plugin
+```bash
+claude plugin install middle-network --marketplace middle-dot-network/agent-plugin
 ```
 
-When you install this plugin, Claude Code prompts you for your **middle.network API Key** (stored securely as a sensitive plugin option). Create a free key at [middle.network/account/api-keys/](https://middle.network/account/api-keys/).
+Or run these slash commands **inside** an interactive Claude Code session:
+
+```text
+/plugin marketplace add middle-dot-network/agent-plugin
+/plugin install middle-network@middle-network
+```
+
+Configure your **middle.network API Key** (stored securely as a sensitive `userConfig` option) either during install (`--config api_key=mn_live_your_key_here`), from your terminal (`claude plugin configure middle-network`), or interactively via `/plugin configure`. Create a free key at [middle.network/account/api-keys/](https://middle.network/account/api-keys/).
 
 ## Included Skills (11)
 

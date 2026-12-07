@@ -53,7 +53,15 @@ export MIDDLE_NETWORK_API_KEY="mn_live_your_key_here"
 
 ### Claude Code
 
-Add the marketplace and install the plugin directly from GitHub:
+Install directly from GitHub in your terminal (bash, zsh, or PowerShell):
+
+```bash
+claude plugin install middle-network --marketplace middle-dot-network/agent-plugin
+```
+
+To set your API key at install time, pass `--config api_key=mn_live_your_key_here`, or run `claude plugin configure middle-network` afterward.
+
+Alternatively, **inside** an interactive Claude Code session, run:
 
 ```text
 /plugin marketplace add middle-dot-network/agent-plugin
@@ -62,7 +70,7 @@ Add the marketplace and install the plugin directly from GitHub:
 
 ### Gemini CLI
 
-Gemini CLI will prompt for your `MIDDLE_NETWORK_API_KEY` and store it securely in your system keychain:
+Run in your terminal - Gemini CLI will prompt for your `MIDDLE_NETWORK_API_KEY` and store it securely in your system keychain:
 
 ```bash
 gemini extensions install https://github.com/middle-dot-network/agent-plugin
@@ -70,15 +78,17 @@ gemini extensions install https://github.com/middle-dot-network/agent-plugin
 
 ### Google Antigravity
 
-Install from GitHub with the Antigravity CLI, or clone this repository into `~/.gemini/config/plugins/middle-network/` (or your workspace `.agents/plugins/middle-network/`):
+Install from GitHub with the Antigravity CLI in your terminal, or clone this repository into `~/.gemini/config/plugins/middle-network/` (or your workspace `.agents/plugins/middle-network/`):
 
 ```bash
 agy plugin install https://github.com/middle-dot-network/agent-plugin
 ```
 
+Because the bundled MCP server declares an API key variable, enable **middle-network** in **Customizations > Installed** (or press Space on it in the CLI's `/plugin` **Installed** tab) to enter your `mn_live_...` key.
+
 ### ChatGPT & Codex (Agent Plugins 1.0)
 
-Add this repository as a Codex plugin marketplace:
+Add this repository as a Codex plugin marketplace in your terminal, then install `middle-network` from `codex /plugins` (or the **Plugins** tab in the Codex app):
 
 ```bash
 codex plugin marketplace add middle-dot-network/agent-plugin
