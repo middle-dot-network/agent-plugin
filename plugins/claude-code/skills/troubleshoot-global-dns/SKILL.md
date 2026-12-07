@@ -32,8 +32,8 @@ Investigate regional reachability complaints, Geo-DNS split answers, DNS latency
    - If the user reports regional slowness, run `dns_speed` (`{ "domain": "<domain>", "regions": [...] }`) to compare cached vs uncached resolver latency worldwide.
    - For unexpected regional IPs returned by `dns_propagation`, run `geoip` and `asn` to verify whether traffic is landing on the intended CDN/origin region or a sinkhole/blockpage ASN.
 5. **Check HTTP-level geoblocking, regional speed, or outages (if DNS is clean):**
-   - If global DNS resolves cleanly everywhere and the user suspects **HTTP-level country geoblocking, WAF geo-rules, or regional firewalling**, run `geoblock` (supports `method`, `followRedirects`, `acceptLanguage: "local"`, `ipVersion: "ipv4"|"ipv6"`, and `ua` presets), `is_it_down`, or `http` across the affected and control `regions` to compare HTTP status codes, headers, and response behavior directly.
-   - If the user reports regional website slowness rather than hard blocks, run `web_speed` (`{ "url": "<url>", "regions": [...] }`) to compare DNS, TCP, TLS, TTFB, and CDN cache headers across global probes.
+   - If global DNS resolves cleanly everywhere and the user suspects **HTTP-level country geoblocking, WAF geo-rules, IPv6-only regressions, or regional firewalling**, run `geoblock` (supports `method`, `followRedirects`, `acceptLanguage: "local"`, `ipVersion: "auto"|"ipv4"|"ipv6"`, and `ua` presets), `is_it_down`, or `http` (also supports `ipVersion`) across the affected and control `regions` to compare HTTP status codes, headers, and response behavior directly.
+   - If the user reports regional website slowness or IPv4 vs IPv6 path differences rather than hard blocks, run `web_speed` (`{ "url": "<url>", "regions": [...], "ipVersion": "auto"|"ipv4"|"ipv6" }`), `ping`, `tcp_ping`, or `port_check` (all support `ipVersion`) to compare DNS, TCP, TLS, TTFB, and CDN cache headers across global probes.
 
 ## Output Format
 

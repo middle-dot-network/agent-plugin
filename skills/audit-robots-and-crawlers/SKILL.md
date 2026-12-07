@@ -28,8 +28,8 @@ Design, validate, and test `robots.txt` directives, inspect live crawler files, 
    - Call `robots_builder` with `{ "text": "<robots_txt>", "domain": "<domain>", "testUrls": [...], "bots": [...] }`.
    - Inspect syntax errors (missing colons, directives before `User-agent`, invalid `Sitemap` URLs, unrecognised directives), `Crawl-delay` notes, public-disclosure warnings (such as listing sensitive `/admin`, `/staging`, `/backup`, or `/.env` paths in `Disallow`), and the per-bot RFC 9309 longest-match allow/disallow matrix.
 3. **Identify claimed crawlers and bot operators:**
-   - For any User-Agent string or bot name the user wants to allow, block, or verify, call `user_agent` (`{ "text": "<ua_or_bot_name>" }`) and/or `bot_operator` to check status against our daily-refreshed verified bots directory, operator family, maturity level, and official verification methods (IP lists, FCrDNS, or RFC 9421 Web Bot Auth).
-   - If the user wants to verify cryptographic bot authentication on a live endpoint or bot key directory, call `web_bot_auth`.
+   - For any User-Agent string or bot name the user wants to allow, block, or verify, call `user_agent` (`{ "text": "<ua_or_bot_name>" }`) and/or `bot_operator` (`{ "domain": "<operator_domain>" }`) to check status against our daily-refreshed verified bots directory and inspect the health of any RFC 9421 Web Bot Auth key directories its bots publish.
+   - To validate a bot's RFC 9421 Web Bot Auth key directory directly (`/.well-known/http-message-signatures-directory` Ed25519 JWKS keys, directory HTTP Message Signatures, Content-Type, and Cache-Control headers), call `web_bot_auth` (`{ "url": "<bot_origin_or_directory_url>" }`).
 4. **Verify crawler IPs from server logs (if provided):**
    - Never trust a `User-Agent` header alone. Run `reverse_dns`, `asn`, and `whois_ip` in parallel on the source IP to confirm whether FCrDNS hostnames and owning ASN match the claimed crawler operator.
 
