@@ -1,0 +1,89 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing git tag to publish (defaults to v<plugin.json version>)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Verify tag matches all 6 platform manifests
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import { appendFileSync, readFileSync } from 'node:fs';
+
+          const portable = JSON.parse(readFileSync('plugin.json', 'utf8'));
+          const version = portable.version;
+          assert.match(version, /^\d+\.\d+\.\d+$/, `Invalid semver in plugin.json: ${version}`);
+
+          const tag = process.env.INPUT_TAG || (process.env.REF_TYPE === 'tag' ? process.env.REF_NAME : `v${version}`);
+          assert.equal(tag, `v${version}`, `Tag ${tag} does not match plugin.json version v${version}`);
+
+          const manifests = [
+            ['.antigravity-plugin/plugin.json', JSON.parse(readFileSync('.antigravity-plugin/plugin.json', 'utf8')).version],
+            ['.cursor-plugin/plugin.json', JSON.parse(readFileSync('.cursor-plugin/plugin.json', 'utf8')).version],
+            ['gemini-extension.json', JSON.parse(readFileSync('gemini-extension.json', 'utf8')).version],
+            ['plugins/claude-code/.claude-plugin/plugin.json', JSON.parse(readFileSync('plugins/claude-code/.claude-plugin/plugin.json', 'utf8')).version],
+            ['.claude-plugin/marketplace.json (metadata)', JSON.parse(readFileSync('.claude-plugin/marketplace.json', 'utf8')).metadata.version],
+            ['.claude-plugin/marketplace.json (plugins[0])', JSON.parse(readFileSync('.claude-plugin/marketplace.json', 'utf8')).plugins[0].version],
+          ];
+          for (const [label, v] of manifests) {
+            assert.equal(v, version, `${label} version (${v}) drifted from plugin.json (${version})`);
+          }
+
+          const releaseNotes = portable.extensions?.['com.openai']?.publication?.release_notes || portable.description;
+          const summary = `${releaseNotes}\n\nIncludes the submission-ready OpenAI Agent Plugins 1.0 ZIP (\`middle-network-openai-plugin.zip\`).`;
+
+          const out = process.env.GITHUB_OUTPUT;
+          appendFileSync(out, `tag=${tag}\n`);
+          appendFileSync(out, `version=${version}\n`);
+          appendFileSync(out, `summary<<__MN_EOF__\n${summary}\n__MN_EOF__\n`);
+          console.log(`Verified ${tag} across all 6 platform manifests.`);
+          EOF
+
+      - name: Build OpenAI plugin submission ZIP
+        run: node scripts/build-openai-zip.mjs
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          SUMMARY: ${{ steps.meta.outputs.summary }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/middle-network-openai-plugin.zip --clobber
+            gh release edit "$TAG" --title "$TAG - middle.network Agent Plugin" --notes "$SUMMARY"
+          else
+            gh release create "$TAG" dist/middle-network-openai-plugin.zip \
+              --title "$TAG - middle.network Agent Plugin" \
+              --notes "$SUMMARY" \
+              --generate-notes
+          fi

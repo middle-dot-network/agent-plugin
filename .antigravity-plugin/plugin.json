@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "middle-network",
   "displayName": "middle.network",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "84 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS/PQC, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools plus 11 diagnostic and DevSecOps skills.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
