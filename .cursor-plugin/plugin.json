@@ -1,7 +1,7 @@
 {
   "name": "middle-network",
   "displayName": "middle.network",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "84 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS/PQC, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools via https://mcp.middle.network/ plus 11 diagnostic and DevSecOps skills.",
   "logo": "assets/logo.svg",
   "category": "Developer Tools",
