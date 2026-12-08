@@ -110,12 +110,12 @@ jobs:
           const ccPlugin = JSON.parse(readFileSync('plugins/claude-code/.claude-plugin/plugin.json', 'utf8'));
           assert.equal(ccPlugin.version, portable.version, 'Claude Code version drifted from root plugin.json');
           assert.equal(ccPlugin.displayName, 'middle.network', 'Claude Code displayName should be middle.network');
-          assert.ok(ccPlugin.icon?.startsWith('./'), 'Claude Code icon must start with ./');
+          assert.equal(ccPlugin.icon, './.claude-plugin/icon.png', 'Claude Code icon should live at ./.claude-plugin/icon.png');
           const ccIconPath = path.join('plugins/claude-code', ccPlugin.icon.slice(2));
           assert.ok(existsSync(ccIconPath), `Missing Claude Code icon asset: ${ccIconPath}`);
           const ccIconPng = readFileSync(ccIconPath);
           assert.equal(ccIconPng.readUInt32BE(16), ccIconPng.readUInt32BE(20), `${ccIconPath} must be square`);
-          assert.deepEqual(readdirSync('plugins/claude-code/.claude-plugin'), ['plugin.json'], 'Only plugin.json should live inside .claude-plugin/');
+          assert.deepEqual(readdirSync('plugins/claude-code/.claude-plugin').sort(), ['icon.png', 'plugin.json'], 'Only plugin.json and icon.png should live inside .claude-plugin/');
           assert.equal(ccPlugin.userConfig?.api_key?.sensitive, true);
           assert.equal(ccPlugin.documentationUrl, 'https://middle.network/developers/mcp/');
           assert.equal(ccPlugin.supportUrl, 'https://middle.network/developers/mcp/');
