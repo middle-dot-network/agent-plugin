@@ -35,7 +35,7 @@ When given an IP address, User-Agent, PEM cert, or JA4 fingerprint from logs:
 
 - **Single IP:** Run `asn`, `whois_ip`, `geoip`, `reverse_dns`, and `blacklist` in parallel.
 - **Multiple IPs (up to 50):** Run `bulk_ip` first to cluster by ASN and country, then deep-dive outliers.
-- **User-Agent / Crawler:** Run `user_agent` to identify browser details or verified bot/AI crawler operators, or `robots_builder` to test and build `robots.txt` rules against verified bot categories offline.
+- **User-Agent / Crawler:** Run `user_agent` to identify browser details or verified bot/AI crawler operators, or `robots_tester` to validate and test `robots.txt` rules against verified bot categories offline.
 - **JA4 / JA4+ Fingerprint:** Run `ja4` to decode TLS/HTTP/TCP/X.509/SSH fingerprint fields.
 - **PEM Certificate or CSR:** Run `cert_decoder` to inspect SANs, issuer, expiry, and key algorithm.
 
