@@ -10,7 +10,7 @@ description: >-
 
 # CI/CD Release Verification & DevSecOps Pipeline Gates
 
-Verify live production or staging releases from outside your cloud network after every deployment, compare against prior snapshots for unintended drift, and enforce clear security and performance gates using the read-only `middle-network` MCP server (`https://mcp.middle.network/`).
+Verify live production or staging releases from outside your cloud network after every deployment, compare against prior snapshots for unintended drift, and enforce clear security and performance gates using the read-only `middle-network` MCP server.
 
 ## When to Use in DevOps, DevSecOps & CI/CD
 
@@ -31,7 +31,7 @@ Verify live production or staging releases from outside your cloud network after
    - Call `list_probes` (0 units) to pick canonical `<iso2>-<city>` IDs, country codes, or continent selectors.
 2. **Global availability, speed & regional access (every web/API deploy):**
    - `is_it_down` (`{ "url": "<url>", "regions": [...] }`) - confirm HTTP 2xx/3xx consensus worldwide with zero regional outages.
-   - `web_speed` (`{ "url": "<url>", "regions": [...], "includeAssets": true, "ipVersion": "auto" }`) - check DNS/TCP/TLS/TTFB timings, CDN cache headers, compression, and heavy asset regressions (pass `ipVersion: "ipv4"` or `"ipv6"` to isolate address-family issues; `http` also supports `ipVersion`).
+   - `web_speed` (`{ "url": "<url>", "regions": [...], "includeAssets": true, "ipVersion": "auto" }`) - check DNS/TCP/TLS/TTFB timings, CDN cache headers, compression, and heavy asset regressions (set `ipVersion: "ipv4"` or `"ipv6"` to isolate address-family issues; `http` also supports `ipVersion`).
    - If the deployment touches WAF, CDN geo-rules, or IPv6 routing, run `geoblock` (`{ "url": "<url>", "regions": [...], "ipVersion": "auto" }`) to ensure legitimate regions are not seeing unexpected 403/451/WAF challenges.
 3. **Security, TLS & PQC regression gates (every production or edge change):**
    - `security_headers` (`{ "url": "<url>" }`) - verify HSTS, CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and COOP/COEP did not regress.
@@ -49,7 +49,7 @@ Verify live production or staging releases from outside your cloud network after
 1. **Release Gate Decision:**
    - **FAIL (Block / Roll Back):** Any regional outage, redirect loop, broken/expiring TLS cert, ClientHello PQC drop, accidental `Disallow: /`, threat DNS blocklist hit, hostile response, or critical security header removal.
    - **WARN (Promote with Follow-Up Ticket):** Non-blocking header/SEO/favicon warnings, elevated regional TTFB, missing PQC ML-KEM where previously absent, or minor drift changes.
-   - **PASS (Promote):** All scoped checks pass with zero negative drift regressions.
-2. **Check-by-Check Summary Table:** Tool run, status (`PASS` / `WARN` / `FAIL`), key metric or evidence, and shareable report link (where returned).
+   - **Promote (`OK`):** All scoped checks succeed with zero negative drift regressions.
+2. **Check-by-Check Summary Table:** Tool run, status (`OK` / `WARN` / `FAIL`), primary metric or evidence, and shareable report link (where returned).
 3. **Drift Diff Highlights:** What moved (`better`, `worse`, `moved`) since the last baseline snapshot from `get_domain_drift`.
 4. **Actionable Fixes:** Exact config, header, redirect, or DNS changes needed to clear any `FAIL` or `WARN` before promotion.

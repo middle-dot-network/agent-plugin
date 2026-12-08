@@ -9,7 +9,7 @@
     "url": "https://middle.network/"
   },
   "homepage": "https://middle.network/developers/mcp/",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://middle.network/developers/mcp/",
   "supportUrl": "https://middle.network/developers/mcp/",
   "privacyPolicyUrl": "https://middle.network/privacy/",

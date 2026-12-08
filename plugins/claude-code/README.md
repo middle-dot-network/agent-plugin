@@ -23,7 +23,7 @@ Or run these slash commands **inside** an interactive Claude Code session:
 /plugin install middle-network@middle-network
 ```
 
-Configure your **middle.network API Key** (stored securely as a sensitive `userConfig` option) either during install (`--config api_key=mn_live_your_key_here`), from your terminal (`claude plugin configure middle-network`), or interactively via `/plugin configure`. Create a free key at [middle.network/account/api-keys/](https://middle.network/account/api-keys/).
+Configure your **middle.network API Key** (stored securely as a sensitive `userConfig` option) either during install (`--config api_key=YOUR_API_KEY`), from your terminal (`claude plugin configure middle-network`), or interactively via `/plugin configure`. Create a free key at [middle.network/account/api-keys/](https://middle.network/account/api-keys/).
 
 ## Included Skills (11)
 
