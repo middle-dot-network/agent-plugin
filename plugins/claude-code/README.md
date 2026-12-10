@@ -1,6 +1,6 @@
 # middle.network Plugin for Claude Code
 
-Connect Claude Code to the hosted **[middle.network](https://middle.network/)** MCP server (`https://mcp.middle.network/`) for **84 read-only DNS, email authentication, HTTP/TLS & Post-Quantum Cryptography (PQC) readiness, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools**, plus **11 diagnostic and DevSecOps skills**.
+Connect Claude Code to the hosted **[middle.network](https://middle.network/)** MCP server (`https://mcp.middle.network/`) for **85 (84 read-only) DNS, email authentication, HTTP/TLS & Post-Quantum Cryptography (PQC) readiness, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools**, plus **11 diagnostic and DevSecOps skills**.
 
 - **Remote MCP Endpoint:** `https://mcp.middle.network/` (Streamable HTTP, no local runtime required)
 - **Free API Key:** [middle.network/account/api-keys/](https://middle.network/account/api-keys/) (`mn_live_...`)

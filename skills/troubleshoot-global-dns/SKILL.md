@@ -9,7 +9,7 @@ description: >-
 
 # Troubleshoot Global DNS & Regional Resolution
 
-Investigate regional reachability complaints, Geo-DNS split answers, DNS latency spikes, resolver-level DNS filtering, and regional HTTP geoblocking across worldwide probes using the read-only `middle-network` MCP server (`https://mcp.middle.network/`).
+Investigate regional reachability complaints, Geo-DNS split answers, DNS latency spikes, resolver-level DNS filtering, and regional HTTP geoblocking across worldwide probes using read-only tools on the `middle-network` MCP server (`https://mcp.middle.network/`).
 
 ## Inputs to Confirm
 

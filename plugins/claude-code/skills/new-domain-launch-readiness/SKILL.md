@@ -10,7 +10,7 @@ description: >-
 
 # New Domain Launch & Go-Live Readiness Check
 
-Validate a newly provisioned or newly acquired domain from the outside in before announcing it publicly, routing customer traffic, or sending transactional email using the read-only `middle-network` MCP server (`https://mcp.middle.network/`).
+Validate a newly provisioned or newly acquired domain from the outside in before announcing it publicly, routing customer traffic, or sending transactional email using read-only tools on the `middle-network` MCP server (`https://mcp.middle.network/`).
 
 ## When to Use in DevOps, DevSecOps & CI/CD
 
@@ -28,7 +28,7 @@ Validate a newly provisioned or newly acquired domain from the outside in before
 ## Go-Live Verification Workflow
 
 1. **Run the scored all-in-one baseline:**
-   - Call `health_check` (`{ "domain": "<domain>" }`) to evaluate DNS, email authentication, website HTTP/redirects/security headers, TLS, network routing/ASN, and WHOIS/ownership in one scored pass (0 to 100) and create a shareable baseline snapshot.
+   - Call `health_check` (`{ "domain": "<domain>" }`) to evaluate DNS, email authentication, website HTTP/redirects/security headers, TLS, network routing/ASN, and WHOIS/ownership in one scored pass (0 to 100). If the user wants a saved baseline to share, call `create_shared_report` with `{ "tool": "health_check", "input": { "domain": "<domain>" } }`.
 2. **Screen inherited reputation & registration hygiene:**
    - Run `dns_blocklists` (`{ "domain": "<domain>" }`) to check 100+ DNS threat, phishing, malware, and risk blocklists (essential for newly acquired domains).
    - Confirm registrar lock (`clientTransferProhibited`), expiry window, and authoritative nameserver health from `health_check` (or run `whois` and `dns_health` if narrowing scope).
@@ -47,7 +47,7 @@ Validate a newly provisioned or newly acquired domain from the outside in before
 
 ## Go / No-Go Output Format
 
-1. **Launch Verdict (`GO`, `GO WITH WARNINGS`, or `NO-GO`):** Overall Domain Health Check score (`0-100`), shareable report link, and explicit list of launch blockers.
+1. **Launch Verdict (`GO`, `GO WITH WARNINGS`, or `NO-GO`):** Overall Domain Health Check score (`0-100`), the shareable report link if one was saved, and explicit list of launch blockers.
 2. **Readiness Scorecard:** Status (`PASS` / `WARN` / `FAIL`) across DNS & DNSSEC, Email Auth (or Defensive Non-Sender Controls), TLS & PQC Readiness, HTTP Security Headers & Canonical Redirects, Crawler/Favicon/SEO Hygiene, Global Speed, and Blocklist Reputation.
 3. **Copy-Paste Launch Fixes:** Exact DNS records, HTTP headers, redirect rules, or `robots.txt` corrections ordered by priority before Go-Live.
 4. **Drift Baseline Note:** Note that this baseline snapshot can now be compared after future deploys using `get_domain_drift`.

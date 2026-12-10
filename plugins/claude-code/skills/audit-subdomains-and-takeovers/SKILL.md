@@ -10,7 +10,7 @@ description: >-
 
 # Subdomain Inventory & Dangling CNAME Takeover Audit
 
-Map live external subdomains, uncover orphaned or shadow IT infrastructure, and catch dangling `CNAME` subdomain takeover vectors using the read-only `middle-network` MCP server (`https://mcp.middle.network/`).
+Map live external subdomains, uncover orphaned or shadow IT infrastructure, and catch dangling `CNAME` subdomain takeover vectors using read-only tools on the `middle-network` MCP server (`https://mcp.middle.network/`).
 
 ## When to Use in DevOps, DevSecOps & CI/CD
 

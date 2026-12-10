@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "middle-network",
-  "version": "1.4.3",
-  "description": "84 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS/PQC, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools plus 11 diagnostic and DevSecOps skills.",
+  "version": "1.5.0",
+  "description": "85 (84 read-only) DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS/PQC, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools plus 11 diagnostic and DevSecOps skills.",
   "author": {
     "name": "Middle Enterprises Pty Ltd",
     "email": "hello@middle.network",
@@ -43,7 +43,7 @@
       "interface": {
         "displayName": "middle.network",
         "shortDescription": "DNS, email, web, TLS & PQC",
-        "longDescription": "Connect ChatGPT and Codex to 84 read-only network, website, email, and domain diagnostic tools via middle.network alongside 11 runbook skills for IT, DevOps, DevSecOps, and CI/CD pipelines. Run all-in-one Domain Health Checks, audit Post-Quantum Cryptography (PQC) readiness (TLS 1.3 ML-KEM, ~1.5 KB ClientHello tolerance, MX STARTTLS, CycloneDX 1.6 CBOM), check 100+ DNS filter and threat blocklists, discover subdomains and dangling CNAME takeovers, audit email deliverability (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DANE, live SMTP STARTTLS, MX, DNSBL blacklists, bulk sender rules, email headers, and offline DMARC RUA and SMTP TLS-RPT reports), troubleshoot global DNS outages, Geo-DNS routing, RFC 8914 Extended DNS Errors, DNSSEC chains, BIND/Azure zone file linting and migration pre-checks (expected, current, and target states), and worldwide propagation, inspect live websites and TLS (HTTP/2, HTTP/3, redirects, security headers, SSL certificates, geoblocking, uptime, global speed and asset weight, Favicon in Search, tech stack, crawler files, RFC 9421 Web Bot Auth, and verified bot operators), run global network diagnostics (ping, TCP ping, traceroute, MTR, port checks, path MTU), perform domain and IP due diligence (WHOIS/RDAP, domain age, Certificate Transparency logs, BGP/ASN, RPKI, GeoIP, reverse DNS), and test robots.txt or RFC 9116 security.txt files or decode X.509 certificates, JA4 fingerprints, CIDRs, and network artifacts. Built for developers, DevOps, DevSecOps, SREs, MSPs, and security engineers. All tools are read-only and non-destructive; they never modify DNS zones, change server configs, or send emails.",
+        "longDescription": "Connect ChatGPT and Codex to 85 (84 read-only) network, website, email, and domain diagnostic tools via middle.network alongside 11 runbook skills for IT, DevOps, DevSecOps, and CI/CD pipelines. Run all-in-one Domain Health Checks, audit Post-Quantum Cryptography (PQC) readiness (TLS 1.3 ML-KEM, ~1.5 KB ClientHello tolerance, MX STARTTLS, CycloneDX 1.6 CBOM), check 100+ DNS filter and threat blocklists, discover subdomains and dangling CNAME takeovers, audit email deliverability (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DANE, live SMTP STARTTLS, MX, DNSBL blacklists, bulk sender rules, email headers, and offline DMARC RUA and SMTP TLS-RPT reports), troubleshoot global DNS outages, Geo-DNS routing, RFC 8914 Extended DNS Errors, DNSSEC chains, BIND/Azure zone file linting and migration pre-checks (expected, current, and target states), and worldwide propagation, inspect live websites and TLS (HTTP/2, HTTP/3, redirects, security headers, SSL certificates, geoblocking, uptime, global speed and asset weight, Favicon in Search, tech stack, crawler files, RFC 9421 Web Bot Auth, and verified bot operators), run global network diagnostics (ping, TCP ping, traceroute, MTR, port checks, path MTU), perform domain and IP due diligence (WHOIS/RDAP, domain age, Certificate Transparency logs, BGP/ASN, RPKI, GeoIP, reverse DNS), and test robots.txt or RFC 9116 security.txt files or decode X.509 certificates, JA4 fingerprints, CIDRs, and network artifacts. Built for developers, DevOps, DevSecOps, SREs, MSPs, and security engineers. Every diagnostic tool is read-only and non-destructive: it never modifies DNS zones, changes server configs, sends emails, or saves a report. The one exception is create_shared_report, which saves a shareable report link only when you ask for one, so ChatGPT asks you to confirm it first.",
         "developerName": "Middle Enterprises Pty Ltd",
         "category": "Developer Tools",
         "capabilities": [
@@ -95,10 +95,10 @@
               "expected_behavior": "Returns the owning ASN and RPKI status, IP WHOIS block, approximate geolocation, PTR hostname, and DNSBL status for 1.1.1.1."
             },
             {
-              "description": "CIDR subnet calculation",
-              "prompt": "Calculate the network address, broadcast address, usable host range, and netmask for 192.0.2.0/24.",
-              "tools_triggered": "subnet",
-              "expected_behavior": "Calls the subnet calculator tool and returns exact IPv4 CIDR network details for 192.0.2.0/24."
+              "description": "Save a shareable Domain Health Check report on request",
+              "prompt": "Run a Domain Health Check on example.com and save a shareable report link I can send to my client.",
+              "tools_triggered": "create_shared_report",
+              "expected_behavior": "Calls create_shared_report with tool health_check (the only write tool, so ChatGPT asks the user to confirm first) and returns the score, top findings, and the share.middle.network report link."
             }
           ],
           "negative": [
@@ -117,10 +117,10 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "This plugin provides read-only network and domain diagnostics and does not sell products or process payments inside ChatGPT or Codex."
+        "commerce_description": "This plugin provides network and domain diagnostics and does not sell products or process payments inside ChatGPT or Codex."
       },
       "publication": {
-        "release_notes": "v1.4.3 release syncing all 84 read-only middle.network MCP tools (including robots_tester rename and user_agent openWorldHint update), 11 diagnostic and DevOps/DevSecOps/CI-CD skills, and Claude Directory icon/lint polish."
+        "release_notes": "v1.5.0: every diagnostic tool is now strictly read-only (no share links, drift history, or public feed entries are created by a check), and the new create_shared_report tool (readOnlyHint: false) saves a shareable report link only when the user asks. my_ip now advertises openWorldHint: true. 85 tools in total, 11 skills."
       }
     }
   }

@@ -10,7 +10,7 @@ description: >-
 
 # Domain & IP Due Diligence
 
-Collect passive ownership, infrastructure, certificate, and reputation intelligence using the read-only `middle-network` MCP server (`https://mcp.middle.network/`). All tools in this runbook are strictly passive and send no active probes to the target.
+Collect passive ownership, infrastructure, certificate, and reputation intelligence using read-only tools on the `middle-network` MCP server (`https://mcp.middle.network/`). All tools in this runbook are strictly passive and send no active probes to the target.
 
 ## Workflow A: Domain Due Diligence
 
