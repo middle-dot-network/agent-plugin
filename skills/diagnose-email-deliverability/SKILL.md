@@ -1,10 +1,14 @@
 ---
 name: diagnose-email-deliverability
 description: >-
-  Diagnose why emails from a domain land in spam, bounce, or fail authentication.
-  Use when a user asks to audit email deliverability, SPF, DKIM, DMARC, MX, BIMI,
-  MTA-STS, TLS-RPT, spam blacklists (DNSBL/RBL), bulk sender compliance (Gmail,
-  Yahoo, Outlook), or generate fixed DNS TXT records.
+  Diagnose why emails from a domain land in spam or junk, bounce, or fail
+  authentication. Use when a user asks to audit email deliverability, Mail
+  Exchange (MX), Sender Policy Framework (SPF), DomainKeys Identified Mail
+  (DKIM), Domain-based Message Authentication (DMARC), Brand Indicators for
+  Message Identification (BIMI), Mail Transfer Agent Strict Transport Security
+  (MTA-STS), SMTP TLS Reporting (TLS-RPT), DANE/TLSA, SMTP STARTTLS, spam
+  blacklists (DNSBL/RBL), Gmail/Yahoo/Outlook bulk sender compliance, or
+  generate fixed DNS TXT records.
 ---
 
 # Diagnose Email Deliverability

@@ -2,10 +2,11 @@
 name: ci-cd-release-verification
 description: >-
   Run outside-in post-deploy CI/CD release verification, configuration drift
-  diffs, global uptime and TTFB regression checks, redirect matrix audits,
-  security header and TLS/PQC gates, and exposure checks after staging or
-  production deployments. Use when wiring smoke tests, release gates, or
-  scheduled DevSecOps monitors into CI/CD workflows.
+  diffs, global website uptime and page speed / Time to First Byte (TTFB)
+  regression checks, HTTP redirect matrix audits, HTTP security header
+  (HSTS/CSP) and SSL/TLS or Post-Quantum Cryptography (PQC / ML-KEM / CBOM)
+  gates, and port exposure checks after staging or production deployments. Use
+  when wiring smoke tests, release gates, or scheduled DevSecOps monitors.
 ---
 
 # CI/CD Release Verification & DevSecOps Pipeline Gates

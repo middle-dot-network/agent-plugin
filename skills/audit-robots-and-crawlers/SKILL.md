@@ -2,10 +2,11 @@
 name: audit-robots-and-crawlers
 description: >-
   Build, lint, and test robots.txt policies against major search engines, AI
-  search bots, and AI training crawlers using RFC 9309 longest-match rules,
-  inspect live crawler files (robots.txt, sitemap, llms.txt) and Google Search
-  favicon crawlability, flag public-disclosure security footguns, and verify bot
-  User-Agents, crawler IPs, or RFC 9421 Web Bot Auth signatures.
+  search bots (GPTBot, ClaudeBot, PerplexityBot, Googlebot), and AI training
+  crawlers using RFC 9309 longest-match rules, inspect live crawler files
+  (robots.txt, XML sitemap, llms.txt, RFC 9116 security.txt) and Google Search
+  favicon crawlability, flag public-disclosure security footguns, and verify
+  bot User-Agents, crawler IPs, or RFC 9421 Web Bot Auth signatures.
 ---
 
 # Audit robots.txt & Crawler Policies

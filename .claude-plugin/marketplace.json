@@ -5,16 +5,16 @@
     "email": "hello@middle.network"
   },
   "metadata": {
-    "description": "Official middle.network plugin for DNS, email deliverability (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/BIMI/TLS-RPT/DNSBL/reports), HTTP/TLS/PQC, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoding.",
-    "version": "1.5.0"
+    "description": "Official middle.network plugin for Domain Name System (DNS/DNSSEC), email deliverability (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/BIMI/TLS-RPT/DNSBL blacklists/reports), SSL/TLS & Post-Quantum Cryptography (PQC/ML-KEM/CBOM), uptime, geo-blocking, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN/RPKI, GeoIP, Certificate Transparency, and CIDR/JWT decoding.",
+    "version": "1.5.1"
   },
   "plugins": [
     {
       "name": "middle-network",
       "displayName": "middle.network",
       "source": "./plugins/claude-code",
-      "description": "85 (84 read-only) DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS/PQC, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools via https://mcp.middle.network/ plus 11 runbook skills.",
-      "version": "1.5.0",
+      "description": "85 tools (84 read-only) for Domain Name System (DNS/DNSSEC), email deliverability (SPF/DKIM/DMARC/BIMI/MTA-STS/TLS-RPT/DANE/SMTP/DNSBL blacklists), SSL/TLS & Post-Quantum Cryptography (PQC/ML-KEM/CBOM), uptime, geo-blocking, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN/RPKI, GeoIP, Certificate Transparency, and CIDR/JWT decoders via https://mcp.middle.network/ plus 11 diagnostic and DevSecOps skills.",
+      "version": "1.5.1",
       "author": {
         "name": "Middle Enterprises Pty Ltd",
         "email": "hello@middle.network"

@@ -1,10 +1,12 @@
 ---
 name: audit-dns-migration
 description: >-
-  Audit a domain's live DNS records, nameserver health, DNSSEC chain of trust,
-  proposed new nameservers, BIND zone files, and global propagation before or
-  after switching DNS providers. Use when planning a nameserver cutover, checking
-  for stale caches, or linting a zone file.
+  Audit a domain's live Domain Name System (DNS) records, authoritative
+  nameserver health, DNSSEC (Domain Name System Security Extensions) chain of
+  trust, proposed new nameservers, BIND and Azure DNS zone files, TTLs, and
+  global DNS propagation before or after switching DNS providers. Use when
+  planning a nameserver cutover, checking for stale caches, or linting a zone
+  file.
 ---
 
 # Audit DNS Migration

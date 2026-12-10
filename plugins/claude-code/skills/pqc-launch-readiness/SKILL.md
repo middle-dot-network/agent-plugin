@@ -1,11 +1,12 @@
 ---
 name: pqc-launch-readiness
 description: >-
-  Run a Post-Quantum Cryptography (PQC) pre-launch readiness audit and generate
-  a CycloneDX 1.6 Cryptographic Bill of Materials (CBOM) covering TLS 1.3 hybrid
-  ML-KEM key exchange, ~1.5 KB ClientHello fragmentation tolerance, IPv6 and
-  HTTP/3 parity, edge-vs-origin posture, and MX STARTTLS readiness. Use before
-  production launches, CDN/WAF migrations, or CNSA 2.0 / NIST 800-53 / ASD ISM
+  Run a Post-Quantum Cryptography (PQC / quantum-safe / quantum-resistant)
+  pre-launch readiness audit and generate a CycloneDX 1.6 Cryptographic Bill of
+  Materials (CBOM) covering TLS 1.3 hybrid ML-KEM and Kyber key exchange,
+  ~1.5 KB ClientHello fragmentation tolerance, IPv6 and HTTP/3 (QUIC) parity,
+  edge-vs-origin posture, and MX STARTTLS readiness. Use before production
+  launches, CDN/WAF migrations, or CNSA 2.0 / NIST 800-53 / ASD ISM quantum
   compliance reviews.
 ---
 

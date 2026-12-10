@@ -2,10 +2,12 @@
 name: domain-due-diligence
 description: >-
   Perform passive domain, vendor, or IP due diligence and security triage using
-  WHOIS/RDAP, domain age, Certificate Transparency (CT) logs, subdomain
-  discovery, BGP/ASN routing, RPKI, GeoIP, reverse DNS, and spam blacklists.
-  Use when vetting a vendor domain, investigating phishing/look-alike domains,
-  or triaging an IP address from security logs.
+  domain WHOIS and Registration Data Access Protocol (RDAP), domain age and
+  expiry, Certificate Transparency (CT) logs, subdomain discovery, Border
+  Gateway Protocol (BGP) / Autonomous System Number (ASN) routing, RPKI,
+  IP geolocation (GeoIP), reverse DNS (rDNS/PTR), Punycode/IDN homograph and
+  JA4 fingerprint checks, and spam or DNS blocklists. Use when vetting a vendor
+  domain, investigating phishing or typosquatting domains, or triaging log IPs.
 ---
 
 # Domain & IP Due Diligence

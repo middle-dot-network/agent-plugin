@@ -1,10 +1,12 @@
 ---
 name: dmarc-report-triage
 description: >-
-  Analyse DMARC aggregate (RUA) reports (.xml, .gz, or .zip) to identify
-  legitimate senders failing SPF or DKIM alignment versus spoofed/malicious
-  sources, and enrich failing source IPs with ASN, reverse DNS, WHOIS/RDAP,
-  and spam blacklist data.
+  Analyse DMARC aggregate (RUA, RFC 7489 .xml/.gz/.zip) and SMTP TLS-RPT
+  (RFC 8460 .json/.gz/.zip) reports to identify legitimate senders failing SPF
+  or DKIM alignment versus spoofed or malicious sources, diagnose inbound
+  STARTTLS / MTA-STS / DANE failures, and enrich failing source IPs with BGP
+  ASN, reverse DNS (PTR), WHOIS/RDAP, GeoIP, and spam blacklist (DNSBL/RBL)
+  data.
 ---
 
 # DMARC Report Triage

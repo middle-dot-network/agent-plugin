@@ -1,10 +1,12 @@
 ---
 name: new-domain-launch-readiness
 description: >-
-  Run a Go/No-Go launch readiness health check on a newly provisioned,
-  acquired, or re-launched domain across DNS, DNSSEC, email authentication,
-  TLS and PQC readiness, HTTP security headers, canonical redirects, crawler
-  files, Google Search favicon eligibility, global speed, and 100+ DNS
+  Run a Go/No-Go launch readiness Domain Health Check on a newly provisioned,
+  acquired, or re-launched domain across DNS, DNSSEC, email authentication
+  (MX/SPF/DKIM/DMARC/MTA-STS), SSL/TLS and Post-Quantum Cryptography (PQC /
+  ML-KEM / CBOM) readiness, HTTP security headers (HSTS/CSP), canonical
+  redirects, SEO / Open Graph metadata, crawler files (robots.txt/llms.txt),
+  Google Search favicon eligibility, global speed (TTFB), and 100+ DNS
   blocklists. Use before domain go-live, brand launches, or client onboarding.
 ---
 
