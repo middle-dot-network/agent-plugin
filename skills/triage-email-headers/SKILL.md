@@ -1,10 +1,12 @@
 ---
 name: triage-email-headers
 description: >-
-  Analyse raw email headers to trace Received delivery hops and delays, verify
-  SPF, DKIM, DMARC, and ARC authentication results, enrich the originating
-  sending IP with ASN, reverse DNS, WHOIS/RDAP, GeoIP, and spam blacklists,
-  and assess whether an email is legitimate, delayed, forwarded, or spoofed.
+  Analyse raw RFC 5322 email headers ("Show original" / message source) to
+  trace Received delivery hops and relay delays, verify SPF, DKIM, DMARC, and
+  ARC Authentication-Results, enrich the originating sending IP with BGP ASN,
+  reverse DNS (PTR), WHOIS/RDAP, GeoIP, and spam blacklists (DNSBL/RBL), and
+  assess whether an email is legitimate, delayed, forwarded, phishing, or
+  spoofed.
 ---
 
 # Triage Email Headers

@@ -1,10 +1,11 @@
 ---
 name: troubleshoot-global-dns
 description: >-
-  Diagnose regional DNS outages, slow resolution, stale caches, Geo-DNS or CDN
-  routing differences, country or resolver-level DNS blocking, and HTTP
-  geoblocking using global probes, public resolvers, and RFC 8914 Extended DNS
-  Errors.
+  Diagnose regional DNS outages, website down or slow page speed issues, stale
+  caches, Geo-DNS or CDN routing differences, country or resolver-level DNS
+  blocking and filtering, and HTTP geo-blocking, censorship, or WAF blocks
+  using global probes, public resolvers, and RFC 8914 Extended DNS Errors
+  (EDE).
 ---
 
 # Troubleshoot Global DNS & Regional Resolution

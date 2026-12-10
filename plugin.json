@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "middle-network",
-  "version": "1.5.0",
-  "description": "85 (84 read-only) DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS/PQC, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools plus 11 diagnostic and DevSecOps skills.",
+  "version": "1.5.1",
+  "description": "85 tools (84 read-only) for Domain Name System (DNS/DNSSEC), email deliverability (SPF/DKIM/DMARC/BIMI/MTA-STS/TLS-RPT/DANE/SMTP/DNSBL blacklists), SSL/TLS & Post-Quantum Cryptography (PQC/ML-KEM/CBOM), uptime, geo-blocking, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN/RPKI, GeoIP, Certificate Transparency, and CIDR/JWT decoders plus 11 diagnostic and DevSecOps skills.",
   "author": {
     "name": "Middle Enterprises Pty Ltd",
     "email": "hello@middle.network",
@@ -13,28 +13,28 @@
   "license": "MIT",
   "keywords": [
     "dns",
+    "dnssec",
     "spf",
     "dkim",
     "dmarc",
     "bimi",
     "mta-sts",
-    "tls-rpt",
-    "tls-rpt-reports",
     "dnsbl",
     "blacklist",
+    "email-deliverability",
+    "ssl-tls",
+    "post-quantum",
+    "pqc",
+    "cbom",
     "whois",
     "rdap",
     "asn",
     "bgp",
     "rpki",
     "geoip",
-    "ssl",
-    "http",
     "certificate-transparency",
     "ja4",
     "robots-txt",
-    "email-deliverability",
-    "pqc",
     "devsecops",
     "network-tools"
   ],
@@ -43,15 +43,20 @@
       "interface": {
         "displayName": "middle.network",
         "shortDescription": "DNS, email, web, TLS & PQC",
-        "longDescription": "Connect ChatGPT and Codex to 85 (84 read-only) network, website, email, and domain diagnostic tools via middle.network alongside 11 runbook skills for IT, DevOps, DevSecOps, and CI/CD pipelines. Run all-in-one Domain Health Checks, audit Post-Quantum Cryptography (PQC) readiness (TLS 1.3 ML-KEM, ~1.5 KB ClientHello tolerance, MX STARTTLS, CycloneDX 1.6 CBOM), check 100+ DNS filter and threat blocklists, discover subdomains and dangling CNAME takeovers, audit email deliverability (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT, DANE, live SMTP STARTTLS, MX, DNSBL blacklists, bulk sender rules, email headers, and offline DMARC RUA and SMTP TLS-RPT reports), troubleshoot global DNS outages, Geo-DNS routing, RFC 8914 Extended DNS Errors, DNSSEC chains, BIND/Azure zone file linting and migration pre-checks (expected, current, and target states), and worldwide propagation, inspect live websites and TLS (HTTP/2, HTTP/3, redirects, security headers, SSL certificates, geoblocking, uptime, global speed and asset weight, Favicon in Search, tech stack, crawler files, RFC 9421 Web Bot Auth, and verified bot operators), run global network diagnostics (ping, TCP ping, traceroute, MTR, port checks, path MTU), perform domain and IP due diligence (WHOIS/RDAP, domain age, Certificate Transparency logs, BGP/ASN, RPKI, GeoIP, reverse DNS), and test robots.txt or RFC 9116 security.txt files or decode X.509 certificates, JA4 fingerprints, CIDRs, and network artifacts. Built for developers, DevOps, DevSecOps, SREs, MSPs, and security engineers. Every diagnostic tool is read-only and non-destructive: it never modifies DNS zones, changes server configs, sends emails, or saves a report. The one exception is create_shared_report, which saves a shareable report link only when you ask for one, so ChatGPT asks you to confirm it first.",
+        "longDescription": "Connect ChatGPT and Codex to 85 middle.network tools (84 read-only diagnostics plus on-request shareable report saving) alongside 11 runbook skills for IT, DevOps, DevSecOps, SREs, MSPs, and security engineers. All-in-One Audits: scored 0-100 Domain Health Checks and unified domain dossiers. Domain Name System (DNS): all DNS records (A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV, HTTPS, PTR), Domain Name System Security Extensions (DNSSEC) chain validation, global DNS propagation and Geo-DNS, authoritative vs cached stale TTL diffs, resolver speed, authoritative nameserver health, RFC 8914 Extended DNS Errors (EDE), 100+ DNS filter and threat blocklists (AdGuard, Pi-hole, HaGeZi, OISD, URLHaus), reverse DNS (rDNS / PTR / FCrDNS), subdomain discovery and dangling CNAME takeover detection, and BIND / Azure DNS zone file linting and pre-cutover migration checks. Email Deliverability & Authentication: overall email score, spam placement triage, bulk sender compliance (Gmail, Yahoo, Outlook), Mail Exchange (MX), Sender Policy Framework (SPF), DomainKeys Identified Mail (DKIM), Domain-based Message Authentication, Reporting and Conformance (DMARC), Brand Indicators for Message Identification (BIMI / VMC / CMC), Mail Transfer Agent Strict Transport Security (MTA-STS), SMTP TLS Reporting (TLS-RPT), DNS-Based Authentication of Named Entities (DANE / TLSA), live SMTP STARTTLS and open relay testing, spam blacklists (DNSBL / RBL: Spamhaus, Barracuda, SpamCop, SURBL, URIBL), DNS TXT record generators, raw RFC 5322 email header and ARC analysis, and offline DMARC RUA XML and SMTP TLS-RPT JSON report analysers. Website, SSL/TLS & Post-Quantum Cryptography (PQC): live SSL/TLS certificate chain, expiry and cipher audits, Post-Quantum Cryptography (PQC / quantum-safe / quantum-resistant) TLS 1.3 hybrid ML-KEM and Kyber readiness (~1.5 KB ClientHello tolerance, IPv6 and HTTP/3 parity, MX STARTTLS, CycloneDX 1.6 Cryptographic Bill of Materials / CBOM), HTTP/HTTPS inspection, HTTP/2 and HTTP/3 (QUIC) protocol checks, global website uptime / outage checks (is it down), regional geo-blocking, censorship and WAF testing, page speed, Time to First Byte (TTFB) and asset weight, HTTP redirect chains, loops and bulk URL migrations, HTTP security headers (HSTS, Content Security Policy / CSP, COOP/COEP), malicious / hostile HTTP and Log4Shell inspection, technology stack (CDN, WAF, CMS) fingerprinting, SEO, Open Graph and social link previews, XML sitemaps, Google Search favicon crawlability, live and offline robots.txt (RFC 9309), llms.txt, RFC 9116 security.txt, User-Agent lookup, RFC 9421 Web Bot Auth and verified bot operators. Network Routing, Ownership & Decoders: global ICMP and TCP ping (latency, jitter, packet loss), traceroute, TCP traceroute, My Traceroute (MTR), TCP port checks and common perimeter port scans, Path Maximum Transmission Unit (Path MTU / PMTUD) discovery, Border Gateway Protocol (BGP), Autonomous System Number (ASN), Resource Public Key Infrastructure (RPKI / ROA), peering and hijack/leak alerts, domain WHOIS and Registration Data Access Protocol (RDAP), domain age, expiry and availability, IP ownership and RIR abuse contacts, bulk IP enrichment, IP geolocation (GeoIP), caller public IP, Certificate Transparency (CT) logs, X.509 / PEM / CSR certificate decoding, JA4 and JA4+ fingerprints, Classless Inter-Domain Routing (CIDR) IPv4/IPv6 subnet calculator, IP format conversion, Internationalised Domain Names (IDN) / Punycode homograph checks, MAC address IEEE OUI vendor lookup and IPv6 EUI-64, Base64/URL/Hex/JSON Web Token (JWT) encoding and decoding, and Unix epoch / ISO-8601 / DNS TTL timestamp conversion. Every diagnostic tool is read-only and non-destructive: it never modifies DNS zones, changes server configs, sends emails, or saves a report. The one exception is create_shared_report, which saves a shareable report link only when you ask for one, so ChatGPT asks you to confirm it first.",
         "developerName": "Middle Enterprises Pty Ltd",
         "category": "Developer Tools",
         "capabilities": [
-          "DNS, EDE, blocklists & DNSSEC",
-          "Email deliverability & reports",
-          "HTTP, TLS, PQC CBOM & geoblock",
-          "Subdomain, CI/CD & launch gates",
-          "Global ping, BGP, WHOIS & decoders"
+          "Domain Health Check & full domain audits",
+          "DNS, DNSSEC, EDE, blocklists & zone files",
+          "Email deliverability: SPF, DKIM, DMARC, MX",
+          "MTA-STS, BIMI, DANE, SMTP & spam RBLs",
+          "Post-Quantum Cryptography (PQC / ML-KEM / CBOM)",
+          "SSL/TLS certs, HTTP/2, HTTP/3 & security headers",
+          "Global uptime, page speed, TTFB & geo-blocking",
+          "Subdomain takeover, CT logs & CI/CD gates",
+          "Ping, traceroute, MTR, ports, MTU, BGP & ASN",
+          "WHOIS/RDAP, GeoIP, robots.txt, bots & decoders"
         ],
         "websiteURL": "https://middle.network/",
         "supportURL": "https://middle.network/developers/mcp/",
@@ -120,7 +125,7 @@
         "commerce_description": "This plugin provides network and domain diagnostics and does not sell products or process payments inside ChatGPT or Codex."
       },
       "publication": {
-        "release_notes": "v1.5.0: every diagnostic tool is now strictly read-only (no share links, drift history, or public feed entries are created by a check), and the new create_shared_report tool (readOnlyHint: false) saves a shareable report link only when the user asks. my_ip now advertises openWorldHint: true. 85 tools in total, 11 skills."
+        "release_notes": "v1.5.1: expanded acronyms, full names, and task keywords across MCP server instructions, tool descriptions, manifests, rules, and all 11 skills (including Post-Quantum Cryptography / PQC / quantum-safe / ML-KEM / CBOM, DNSSEC, SPF/DKIM/DMARC/MTA-STS/BIMI/DANE, BGP/ASN/RPKI, WHOIS/RDAP, uptime, geo-blocking, and CIDR/JWT decoders). All 84 diagnostic tools stay strictly read-only alongside on-request create_shared_report (85 tools total)."
       }
     }
   }

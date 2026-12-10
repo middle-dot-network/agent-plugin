@@ -1,11 +1,12 @@
 ---
 name: audit-subdomains-and-takeovers
 description: >-
-  Audit a domain's external subdomain attack surface, discover shadow IT hosts,
-  detect dangling CNAME subdomain takeover risks, screen CNAME chains against
-  100+ DNS blocklists, and verify clean DNS teardown in DevSecOps and CI/CD
-  pipelines. Use for periodic attack-surface reviews, cloud service
-  decommissioning, or pre-release infrastructure audits.
+  Audit a domain's external subdomain attack surface via Certificate
+  Transparency (CT) logs and DNS, discover shadow IT and orphaned hosts, detect
+  dangling CNAME subdomain takeover or hijacking risks, screen CNAME chains
+  against 100+ DNS filter and threat blocklists, and verify clean DNS teardown
+  in DevSecOps and CI/CD pipelines. Use for periodic attack-surface reviews,
+  cloud service decommissioning, or pre-release infrastructure audits.
 ---
 
 # Subdomain Inventory & Dangling CNAME Takeover Audit
