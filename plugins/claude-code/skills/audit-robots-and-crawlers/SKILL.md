@@ -10,7 +10,7 @@ description: >-
 
 # Audit robots.txt & Crawler Policies
 
-Design, validate, and test `robots.txt` directives, inspect live crawler files, and verify crawler traffic using the read-only `middle-network` MCP server (`https://mcp.middle.network/`).
+Design, validate, and test `robots.txt` directives, inspect live crawler files, and verify crawler traffic using read-only tools on the `middle-network` MCP server (`https://mcp.middle.network/`).
 
 ## Inputs to Confirm
 

@@ -9,7 +9,7 @@
         {
           "name": "MIDDLE_NETWORK_API_KEY",
           "title": "middle.network API Key",
-          "description": "Free Bearer API key (starts with mn_live_) for 84 read-only DNS, email authentication, HTTP/TLS, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and network decoder tools.",
+          "description": "Free Bearer API key (starts with mn_live_) for 85 (84 read-only) DNS, email authentication, HTTP/TLS, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and network decoder tools.",
           "link": "https://middle.network/account/api-keys/"
         }
       ]

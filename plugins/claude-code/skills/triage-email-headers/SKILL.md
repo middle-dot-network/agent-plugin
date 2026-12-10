@@ -9,7 +9,7 @@ description: >-
 
 # Triage Email Headers
 
-Investigate pasted raw email headers using the passive, read-only `middle-network` MCP server (`https://mcp.middle.network/`) to trace every mail hop, explain delivery delays, and detect spoofing or authentication failures.
+Investigate pasted raw email headers using passive, read-only tools on the `middle-network` MCP server (`https://mcp.middle.network/`) to trace every mail hop, explain delivery delays, and detect spoofing or authentication failures.
 
 ## Inputs to Confirm
 

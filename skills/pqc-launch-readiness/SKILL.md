@@ -11,7 +11,7 @@ description: >-
 
 # Post-Quantum Cryptography (PQC) Pre-Launch Readiness
 
-Verify external Post-Quantum Cryptography (PQC) posture before launching a service, cutting over a CDN/WAF, or shipping compliance evidence using the read-only `middle-network` MCP server (`https://mcp.middle.network/`).
+Verify external Post-Quantum Cryptography (PQC) posture before launching a service, cutting over a CDN/WAF, or shipping compliance evidence using read-only tools on the `middle-network` MCP server (`https://mcp.middle.network/`).
 
 ## When to Use in DevOps, DevSecOps & CI/CD
 

@@ -10,7 +10,7 @@ description: >-
 
 # CI/CD Release Verification & DevSecOps Pipeline Gates
 
-Verify live production or staging releases from outside your cloud network after every deployment, compare against prior snapshots for unintended drift, and enforce clear security and performance gates using the read-only `middle-network` MCP server.
+Verify live production or staging releases from outside your cloud network after every deployment, compare against prior snapshots for unintended drift, and enforce clear security and performance gates using read-only tools on the `middle-network` MCP server.
 
 ## When to Use in DevOps, DevSecOps & CI/CD
 
@@ -50,6 +50,6 @@ Verify live production or staging releases from outside your cloud network after
    - **FAIL (Block / Roll Back):** Any regional outage, redirect loop, broken/expiring TLS cert, ClientHello PQC drop, accidental `Disallow: /`, threat DNS blocklist hit, hostile response, or critical security header removal.
    - **WARN (Promote with Follow-Up Ticket):** Non-blocking header/SEO/favicon warnings, elevated regional TTFB, missing PQC ML-KEM where previously absent, or minor drift changes.
    - **Promote (`OK`):** All scoped checks succeed with zero negative drift regressions.
-2. **Check-by-Check Summary Table:** Tool run, status (`OK` / `WARN` / `FAIL`), primary metric or evidence, and shareable report link (where returned).
+2. **Check-by-Check Summary Table:** Tool run, status (`OK` / `WARN` / `FAIL`), primary metric or evidence, and a shareable report link only if the user asked to save one (`create_shared_report`).
 3. **Drift Diff Highlights:** What moved (`better`, `worse`, `moved`) since the last baseline snapshot from `get_domain_drift`.
 4. **Actionable Fixes:** Exact config, header, redirect, or DNS changes needed to clear any `FAIL` or `WARN` before promotion.

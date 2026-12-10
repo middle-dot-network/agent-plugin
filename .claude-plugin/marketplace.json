@@ -6,15 +6,15 @@
   },
   "metadata": {
     "description": "Official middle.network plugin for DNS, email deliverability (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/BIMI/TLS-RPT/DNSBL/reports), HTTP/TLS/PQC, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoding.",
-    "version": "1.4.3"
+    "version": "1.5.0"
   },
   "plugins": [
     {
       "name": "middle-network",
       "displayName": "middle.network",
       "source": "./plugins/claude-code",
-      "description": "84 read-only DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS/PQC, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools via https://mcp.middle.network/ plus 11 runbook skills.",
-      "version": "1.4.3",
+      "description": "85 (84 read-only) DNS, email auth (SPF/DKIM/DMARC/MTA-STS/SMTP/DANE/DNSBL/reports), HTTP/TLS/PQC, bot verification, ping/traceroute, WHOIS/RDAP, BGP/ASN, GeoIP, CT logs, and decoder tools via https://mcp.middle.network/ plus 11 runbook skills.",
+      "version": "1.5.0",
       "author": {
         "name": "Middle Enterprises Pty Ltd",
         "email": "hello@middle.network"

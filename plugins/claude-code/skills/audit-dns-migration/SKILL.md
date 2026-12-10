@@ -9,7 +9,7 @@ description: >-
 
 # Audit DNS Migration
 
-Verify DNS integrity before and after migrating authoritative nameservers using the read-only `middle-network` MCP server (`https://mcp.middle.network/`).
+Verify DNS integrity before and after migrating authoritative nameservers using read-only tools on the `middle-network` MCP server (`https://mcp.middle.network/`).
 
 ## Inputs to Confirm
 
